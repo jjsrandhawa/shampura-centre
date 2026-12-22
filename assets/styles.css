@@ -564,12 +564,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .services{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 
 /* students speaking */
-.talk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:center}
+.talk{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:center}
+.talk blockquote{margin:18px 0;font:700 clamp(24px,2.7vw,36px)/1.25 var(--f-head);color:#f3c018;text-wrap:balance}
 .talk p{font-size:19px;max-width:34em}.talk .small{font-size:16px;margin-top:14px}
 .talk-band+.voices{padding-top:0}
-.talk-shot{position:relative;display:block;width:100%;aspect-ratio:6/5;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#0c2417}
+.talk-shot{position:relative;display:block;width:100%;aspect-ratio:738/921;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#0c2417}
 .talk-shot img{width:100%;height:100%;object-fit:cover}
-.talk-shot::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 25% 52% at 51% 47%,transparent 70%,rgba(8,28,18,.68) 118%)}
 .talk-shot .go{position:absolute;z-index:1;left:20px;bottom:20px;width:64px;height:64px;border-radius:50%;background:#f3c018;display:grid;place-items:center}
 .talk-shot .go svg{width:25px;height:25px;fill:#1c1a15;margin-left:3px}
 .talk-shot:focus-visible{outline:3px solid #f3c018;outline-offset:3px}

@@ -275,7 +275,7 @@ function home() {
   const tk = D.talk;
   $('#talkBand').hidden = !tk;
   $('#homeTalk').innerHTML = tk ? `<button type="button" class="talk-shot" data-talk aria-label="${esc(t('play'))}: ${esc(L(tk.title))}"><img src="${esc(safe(tk.photo))}" alt="${esc(L(tk.alt))}" loading="lazy"><span class="go">${PLAY}</span></button>
-    <div><h2>${esc(L(tk.title))}</h2><p>${esc(L(tk.text))}</p><button type="button" class="btn light" data-talk>${esc(t('watchVideo'))}</button><p class="small">${esc(t('secs', { n: tk.seconds }))} · ${esc(t(tk.track ? 'subsNote' : 'silentNote'))}</p></div>` : '';
+    <div><h2>${esc(L(tk.title))}</h2>${tk.quote ? `<blockquote>${esc(L(tk.quote))}</blockquote>` : ''}<p>${esc(L(tk.text))}</p><button type="button" class="btn light" data-talk>${esc(t('watchVideo'))}</button><p class="small">${esc(t('secs', { n: tk.seconds }))} · ${esc(t(tk.track ? 'subsNote' : 'silentNote'))}</p></div>` : '';
   const mem = D.about.memorial;
   $('#homeMemorial').innerHTML = mem ? `<p class="huge-q">${esc(t('memLead'))}</p><p>${esc(t('memText'))}</p><a class="btn light" href="#about">${esc(t('memMore'))}</a>` : '';
   appealInit();
