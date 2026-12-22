@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shampura donation poster</title>
+<meta name="claude:search" content="A printable A4 poster in Punjabi and English asking people to support a village service centre, with a photo, progress bars for each programme and QR codes linking to the donation website and UPI payment.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@600;800&family=Mukta+Mahee:wght@400;700&display=swap">
+<style>
+:root{--sar:#f3c018;--deep:#163f2b;--ink:#1c1a15;--phul:#c2185b;--c1:#e2a100;--c1t:#f8e7b4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9e5da;color:var(--ink);font:16px/1.5 "Mukta Mahee",system-ui,sans-serif}
+.bar{max-width:210mm;margin:16px auto;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:0 16px}
+.bar button{min-height:44px;padding:8px 20px;border-radius:12px;border:0;background:var(--phul);color:#fff;font:700 16px "Mukta Mahee",sans-serif;cursor:pointer}
+.sheet{width:210mm;max-width:100%;min-height:297mm;margin:0 auto 24px;background:#fff;display:grid;grid-template-rows:auto auto auto 1fr auto;overflow:hidden}
+.shot img{display:block;width:100%;height:62mm;object-fit:cover;object-position:50% 40%}
+.top{background:var(--sar);padding:10mm 14mm 7mm}
+h1{font:800 38px/1.08 "Baloo Paaji 2",sans-serif;margin:0 0 6px}
+.en{font:700 24px/1.15 "Baloo Paaji 2",sans-serif;margin:0}
+.where{font-weight:700;margin:0 0 8px}
+.mid{padding:6mm 14mm 0}
+.p{margin-bottom:2.5mm}
+.p b{font:700 18px/1.2 "Baloo Paaji 2",sans-serif;display:block}
+.p small{display:block;color:#585346;font-size:15px}
+.meter{height:14px;border-radius:99px;background:var(--c1t);overflow:hidden;margin:6px 0 3px}
+.meter i{display:block;height:100%;background:var(--c1);border-radius:99px}
+.qrs{display:grid;grid-template-columns:1fr 1fr;gap:10mm;padding:2mm 14mm 6mm;align-items:start}
+.qr{text-align:center;font-weight:700}
+.qr svg,.qr img{width:38mm;height:38mm;display:block;margin:0 auto 6px}
+.qr small{display:block;font-weight:400;font-size:14px;color:#585346}
+.foot{background:var(--deep);color:#f3f0e4;padding:5mm 14mm;font-size:14px}
+.foot b{font:700 19px "Baloo Paaji 2",sans-serif}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;min-height:auto;height:297mm}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<div class="bar"><span>Print on A4. Fill in <code>siteUrl</code> and the UPI ID in data/site-data.js first.</span><button type="button" id="print">Print</button></div>
+<div class="sheet">
+  <div class="top">
+    <p class="where" id="where">ਸ਼ਾਮਪੁਰਾ · ਗੁਰਦਾਸਪੁਰ</p>
+    <h1 id="titlePa">ਸ਼ਾਮਪੁਰਾ ਸੈਂਟਰ ਦੀ ਸੇਵਾ ਵਿੱਚ ਹਿੱਸਾ ਪਾਓ</h1>
+    <p class="en" id="titleEn">Support the free services of the Shampura centre</p>
+  </div>
+  <div class="shot" id="shot"></div>
+  <div class="mid" id="projects"></div>
+  <div class="qrs">
+    <div class="qr" id="qrSite"></div>
+    <div class="qr" id="qrUpi"></div>
+  </div>
+  <div class="foot"><b id="org">ਮੇਰਾ ਪਿੰਡ 360 · ਸ਼ਾਮਪੁਰਾ</b><br><span id="promise">ਸੈਂਟਰ ਚਲਾਉਣ ਦੇ ਹਰ ਰੁਪਏ ਦਾ ਹਿਸਾਬ ਵੈੱਬਸਾਈਟ 'ਤੇ ਹੈ · Every rupee of running costs is published on the website.</span><br><span id="fcra"></span></div>
+</div>
+<script src="data/site-data.js"></script>
+<script src="data/payments.js"></script>
+<script src="assets/qrcode.js"></script>
+<script>
+{
+const D = window.SITE, $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inr = n => '₹' + Math.round(+n || 0).toLocaleString('en-IN');
+const qr = text => {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+};
+if (D.hero.image) $('#shot').innerHTML = `<img src="assets/photos/centre-exterior.jpg" alt="">`;
+$('#where').textContent = `${D.org.branch.pa} · ${D.org.region.pa}`;
+$('#org').textContent = `${D.org.name.pa} · ${D.org.branch.pa}`;
+$('#fcra').textContent = D.org.fcra.registered ? '' : 'ਸਿਰਫ਼ ਭਾਰਤੀ ਨਾਗਰਿਕਾਂ ਤੋਂ ਦਾਨ (FCRA) · Gifts from Indian citizens only (FCRA).';
+const funded = id => {
+  let f = 0;
+  for (const d of D.donations) if (d.project === id) f += +d.amount || 0;
+  for (const a of D.allocations) { if (a.to === id) f += +a.amount || 0; if (a.from === id) f -= +a.amount || 0; }
+  return f;
+};
+$('#projects').innerHTML = D.projects.filter(p => p.status !== 'completed' && !p.hidden).slice(0, 4).map(p => {
+  const f = funded(p.id), pc = Math.min(100, Math.round(f / p.goal * 100));
+  return `<div class="p"><b>${esc(p.title.pa)}</b><small>${esc(p.title.en)}</small><div class="meter"><i style="width:${pc}%"></i></div><small>${f ? inr(f) + ' / ' : ''}${inr(p.goal)}${f ? ' · ' + pc + '%' : ' · 14 April 2027'}</small></div>`;
+}).join('') + (D.settings.demo ? '<p style="font-size:13px;color:#585346;margin:0">Sample figures</p>' : '');
+const hole = text => `<div style="width:38mm;height:38mm;margin:0 auto 6px;border:3px dashed #c8c2b2;border-radius:12px;display:grid;place-items:center;padding:8px;font-weight:400;font-size:13px">${text}</div>`;
+const site = /^https:\/\//.test(D.settings.siteUrl || '') ? D.settings.siteUrl : '';
+$('#qrSite').innerHTML = site ? qr(site) + `ਵੈੱਬਸਾਈਟ ਖੋਲ੍ਹੋ · Open the website<small>${esc(site.replace(/^https?:\/\//, ''))}</small>` : hole('The website QR appears here once siteUrl is set');
+const who = D.org.fcra.registered ? 'UPI: ਸਿਰਫ਼ ਭਾਰਤੀ ਨਾਗਰਿਕ · UPI is for Indian citizens only; foreign citizens, please use the website' : 'ਸਿਰਫ਼ ਭਾਰਤੀ ਨਾਗਰਿਕ · Indian citizens only';
+const u = window.PAYMENTS?.live ? window.PAYMENTS.upi : { id: '', qrImage: '' };
+if (u.qrImage) $('#qrUpi').innerHTML = `<img src="${esc(u.qrImage)}" alt="UPI QR">UPI ਨਾਲ ਦਾਨ ਕਰੋ · Pay by UPI<small>${esc(u.payee)}</small><small>${who}</small>`;
+else if (u.id) $('#qrUpi').innerHTML = qr(`upi://pay?pa=${encodeURIComponent(u.id)}&pn=${encodeURIComponent(u.payee)}&cu=INR&tn=Shampura`) + `UPI ਨਾਲ ਦਾਨ ਕਰੋ · Pay by UPI<small>${esc(u.payee)} · ${esc(u.id)}</small><small>${who}</small>`;
+else $('#qrUpi').innerHTML = hole('The UPI QR appears here once the UPI ID is added');
+$('#print').addEventListener('click', () => { try { window.print(); } catch (e) { /* printing blocked */ } });
+}
+</script>
+</body>
+</html>

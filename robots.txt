@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jjsrandhawa.github.io/shampura-centre/sitemap.xml
