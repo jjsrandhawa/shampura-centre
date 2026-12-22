@@ -173,10 +173,11 @@ window.SITE = {
   // { name: "First name S.", detail: { en: "Computer course, 2026", pa: "…" }, quote: { en: "Two sentences in their own words.", pa: "…" },
   //   photo: "assets/photos/x.jpg", youtube: "VIDEO_ID", video: "assets/videos/x.mp4", project: "courses" }
   // The five students speak Punjabi; "track" holds the English subtitles.
-  // The talk shown large on the front page. When a copy with sound and a subtitle file exist, add track: "…" and remove silent.
-  talk: { video: "assets/media/videos/hall-meeting.mp4", photo: "assets/media/posters/hall-speaker.jpg", silent: true, seconds: 148,
+  // The talk shown large on the front page.
+  talk: { video: "assets/media/videos/hall-meeting.mp4", photo: "assets/media/posters/hall-speaker.jpg", track: "assets/media/subtitles/hall-meeting.en.vtt", seconds: 148,
+    quote: { en: "You can come here any time and practise. It is completely free of charge.", pa: "ਕਦੇ ਵੀ ਆ ਕੇ ਪ੍ਰੈਕਟਿਸ ਕਰ ਸਕਦੇ ਹੋ। ਬਿਲਕੁਲ ਫ੍ਰੀ ਹੈ।" },
     title: { en: "A talk with the students", pa: "ਵਿਦਿਆਰਥੀਆਂ ਨਾਲ ਗੱਲਬਾਤ" },
-    text: { en: "Students sit together in the hall and listen.", pa: "ਵਿਦਿਆਰਥੀ ਹਾਲ ਵਿੱਚ ਇਕੱਠੇ ਬੈਠ ਕੇ ਗੱਲ ਸੁਣਦੇ ਹਨ।" },
+    text: { en: "He congratulates the students on finishing their three-month computer course, and asks them to tell other children about the centre.", pa: "ਉਹ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਤਿੰਨ ਮਹੀਨੇ ਦਾ ਕੰਪਿਊਟਰ ਕੋਰਸ ਪੂਰਾ ਕਰਨ ਦੀ ਵਧਾਈ ਦਿੰਦੇ ਹਨ ਅਤੇ ਹੋਰ ਬੱਚਿਆਂ ਨੂੰ ਵੀ ਸੈਂਟਰ ਬਾਰੇ ਦੱਸਣ ਲਈ ਕਹਿੰਦੇ ਹਨ।" },
     alt: { en: "A man in a dark turban and waistcoat stands and speaks to students in the hall", pa: "ਹਾਲ ਵਿੱਚ ਵਿਦਿਆਰਥੀਆਂ ਨਾਲ ਗੱਲ ਕਰਦੇ ਹੋਏ" } },
 
   stories: [
@@ -340,7 +341,7 @@ window.SITE = {
     { group: "video", type: "video", src: "assets/media/videos/meeting-at-centre.mp4", poster: "assets/media/posters/meeting-at-centre.jpg", silent: true, seconds: 202, caption: { en: "A meeting in the hall", pa: "ਹਾਲ ਵਿੱਚ ਮੀਟਿੰਗ" } },
     { group: "class", type: "photo", src: "assets/media/photos/school-welcome.jpg", thumb: "assets/media/photos/school-welcome-480.jpg", caption: { en: "At a local school", pa: "ਇਲਾਕੇ ਦੇ ਇੱਕ ਸਕੂਲ ਵਿੱਚ" } },
     { group: "place", type: "photo", src: "assets/photos/centre/lawn.webp", thumb: "assets/photos/centre/lawn-640.webp", caption: { en: "The lawn", pa: "ਲਾਅਨ" } },
-    { group: "video", type: "video", src: "assets/media/videos/hall-meeting.mp4", poster: "assets/media/posters/hall-meeting.jpg", silent: true, seconds: 148, caption: { en: "Talking to students", pa: "ਵਿਦਿਆਰਥੀਆਂ ਨਾਲ ਗੱਲਬਾਤ" } },
+    { group: "video", type: "video", src: "assets/media/videos/hall-meeting.mp4", poster: "assets/media/posters/hall-meeting.jpg", track: "assets/media/subtitles/hall-meeting.en.vtt", seconds: 148, caption: { en: "Talking to students", pa: "ਵਿਦਿਆਰਥੀਆਂ ਨਾਲ ਗੱਲਬਾਤ" } },
     { group: "place", type: "photo", src: "assets/photos/memorial-plaque.jpg", caption: { en: "Memorial plaque to Sardar Sardul Singh Randhawa at the centre", pa: "ਸੈਂਟਰ ਵਿੱਚ ਸਰਦਾਰ ਸਰਦੂਲ ਸਿੰਘ ਰੰਧਾਵਾ ਦੀ ਯਾਦਗਾਰੀ ਤਖ਼ਤੀ" } }
   ],
 
