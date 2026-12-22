@@ -6,11 +6,13 @@
 <title>Shampura service centre</title>
 <meta name="claude:search" content="A bilingual English and Punjabi donation website for a free village service centre in Shampura, Gurdaspur, Punjab. It shows the centre's services, photos of a certificate ceremony and programmes to fund; visitors give by UPI QR code, bank transfer or card and follow a public ledger of every donation, expense and bill with charts. Mustard and green, with a large photo of the centre; looks like a small charity site with a transparency dashboard.">
 <meta name="description" content="79 students trained, 8 homes rebuilt, 35 villagers on a monthly pension. One village centre in Punjab, with every rupee of its running costs published.">
-<!-- Link previews (WhatsApp, Facebook). Once the site is live, change both image and url to full https:// addresses. -->
+<!-- Link previews (WhatsApp, Facebook). -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="79 students trained. 8 homes rebuilt. 35 villagers on a pension.">
 <meta property="og:description" content="One village centre in Shampura, Punjab. The founding family pays the running costs, so your gift goes to the next machine, pension or home.">
-<meta property="og:image" content="https://jjsrandhawa.github.io/shampura-centre/assets/og-image.jpg">
+<meta property="og:image" content="https://shampura.org/assets/og-image.jpg">
+<meta property="og:url" content="https://shampura.org/">
+<link rel="canonical" href="https://shampura.org/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f3c018">
@@ -19,9 +21,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@500;600;700;800&family=Mukta+Mahee:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Mera Pind 360 Foundation, Shampura centre","alternateName":"ਮੇਰਾ ਪਿੰਡ 360 ਫਾਊਂਡੇਸ਼ਨ, ਸੈਂਟਰ ਸ਼ਾਮਪੁਰਾ","description":"Free village service centre in Shampura, Punjab: sewing and computer courses, monthly pensions, home rebuilding, e-clinic, soil testing and help with paperwork.","address":{"@type":"PostalAddress","addressLocality":"Shampura, Dera Baba Nanak","addressRegion":"Punjab","addressCountry":"IN"},"telephone":["+91 98151 32877","+91 94201 28066","+91 97792 84125"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Mera Pind 360 Foundation, Shampura centre","alternateName":"ਮੇਰਾ ਪਿੰਡ 360 ਫਾਊਂਡੇਸ਼ਨ, ਸੈਂਟਰ ਸ਼ਾਮਪੁਰਾ","description":"Free village service centre in Shampura, Punjab: sewing and computer courses, monthly pensions, home rebuilding, e-clinic, soil testing and help with paperwork.","url":"https://shampura.org/","address":{"@type":"PostalAddress","streetAddress":"Shampura, near Ramdas, Tehsil Dera Baba Nanak","addressLocality":"Gurdaspur","addressRegion":"Punjab","postalCode":"143604","addressCountry":"IN"},"location":{"@type":"Place","name":"Mera Pind 360, Shampura centre","geo":{"@type":"GeoCoordinates","latitude":31.9842327,"longitude":74.9278461},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"17:00"}},"telephone":["+91 98151 32877","+91 94201 28066","+91 97792 84125"]}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.16C0 .12 .06 .1 .14 .1C.14 .06 .24 .035 .34 .04C.38 .01 .45 0 .5 0C.55 0 .62 .01 .66 .04C.76 .035 .86 .06 .86 .1C.94 .1 1 .12 1 .16V1Z"/></clipPath></svg>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
 
 <div id="demo" class="demo" hidden><span data-t="demoNote">Preview with sample projects, figures and donors. Payment details are not set up yet.</span></div>
@@ -36,6 +39,7 @@
       <a href="#projects" data-t="navProjects">Projects</a>
       <a href="#transparency" data-t="navLedger">Where the money goes</a>
       <a href="#gallery" data-t="navPhotos">Photos</a>
+      <a href="#visit" data-t="navVisit">Visit</a>
       <a href="#about" data-t="navAbout">About</a>
       <a href="#contact" data-t="navContact">Contact</a>
     </nav>
@@ -58,7 +62,7 @@
         <p class="lede" id="heroText">Pick a project, give by UPI or bank transfer, and follow every rupee and every bill on this site.</p>
         <div class="ctas">
           <a class="btn give big" href="#donate" data-t="giveNow">Give</a>
-          <a class="btn ghost big" href="#transparency" data-t="seeMoney">See where the money goes</a>
+          <a class="btn ghost big" href="#tour" data-t="walkCta">Walk around the centre</a>
         </div>
       </div>
       <aside class="feature" id="feature" aria-live="polite"></aside>
@@ -136,6 +140,31 @@
     </div>
   </div>
 
+  <div class="tour" id="tour">
+    <div class="in tour-head"><h2 data-t="tourTitle">Walk around the centre</h2><p class="lede" id="tourText"></p></div>
+    <div class="stage" id="stage">
+      <img class="stage-pic" id="stagePic" src="assets/centre-3d-poster.webp" alt="" width="1600" height="900" loading="lazy">
+      <div class="pins" id="pins" aria-hidden="true"></div>
+      <p class="stage-load" id="stageLoad" role="status" hidden></p>
+      <button class="btn give stage-open" id="stageOpen" type="button" data-t="tourLoad" hidden>Open the 3D centre</button>
+      <div class="zoom" id="zoom" hidden><button type="button" data-zoom="0.8">+</button><button type="button" data-zoom="1.25">−</button></div>
+      <div class="stop" id="stop" aria-live="polite"></div>
+    </div>
+    <div class="stops-wrap"><div class="stops" id="stops" role="group" aria-label="Places"></div></div>
+    <p class="in small tour-note" data-t="tourNote"></p>
+  </div>
+
+  <div class="band">
+    <div class="in">
+      <h2 data-t="servicesTitle">What the centre does</h2>
+      <div id="services"></div>
+    </div>
+  </div>
+
+  <div class="band deep voices" id="storiesBand">
+    <div class="in"><h2 data-t="storiesTitle">In their own words</h2><p class="lede" data-t="storiesSub"></p><div class="faces" id="homeStories"></div></div>
+  </div>
+
   <div class="band">
     <div class="in">
       <div class="head-row"><h2 data-t="menuTitle">What a gift buys</h2><label class="cur-pick" for="menuCur"><span data-t="showIn">Show in</span> <select id="menuCur"></select></label></div>
@@ -148,13 +177,6 @@
     <div class="in">
       <div class="head-row"><h2 data-t="newsTitle">Latest from the centre</h2><a class="more" href="#gallery" data-t="seePhotos">Photos and videos</a></div>
       <div id="homeNews"></div>
-    </div>
-  </div>
-
-  <div class="band">
-    <div class="in">
-      <div class="head-row"><h2 data-t="servicesTitle">What the centre does</h2><a class="more" href="#projects" data-t="seeWork">See our work</a></div>
-      <div class="services" id="services"></div>
     </div>
   </div>
 
@@ -182,8 +204,9 @@
     </div>
   </div>
 
-  <div class="band wash" id="storiesBand">
-    <div class="in"><h2 data-t="storiesTitle">In their own words</h2><div class="stories" id="homeStories"></div></div>
+  <div class="visit" id="visit">
+    <div class="visit-map" id="visitMap"></div>
+    <div class="visit-info"><h2 data-t="visitTitle">Come and see it</h2><p data-t="visitText"></p><div id="visitInfo"></div></div>
   </div>
 
   <div class="band sar">
@@ -217,10 +240,10 @@
 <section id="v-projects" class="view" hidden>
   <div class="band page-head"><div class="in"><h1 data-t="projectsTitle">Our work</h1><p class="lede" data-t="projectsText"></p></div></div>
   <div class="band sar"><div class="in"><div class="stats" id="proof"></div></div></div>
-  <div class="band"><div class="in"><h2 data-t="servicesTitle">What the centre does</h2><div class="services" id="workServices"></div></div></div>
+  <div class="band"><div class="in"><h2 data-t="servicesTitle">What the centre does</h2><div id="workServices"></div></div></div>
   <div class="band wash"><div class="in"><h2 data-t="chooseProject">Choose what to support</h2>
     <div class="chips" id="projFilter" role="group" aria-label="Filter"></div><div class="cards" id="allProjects"></div></div></div>
-  <div class="band sar"><div class="in"><h2 data-t="storiesTitle">In their own words</h2><div class="stories" id="workStories"></div></div></div>
+  <div class="band deep voices"><div class="in"><h2 data-t="storiesTitle">In their own words</h2><p class="lede" data-t="storiesSub"></p><div class="faces" id="workStories"></div></div></div>
 </section>
 
 <!-- PROJECT DETAIL -->
@@ -314,7 +337,7 @@
 <!-- GALLERY -->
 <section id="v-gallery" class="view" hidden>
   <div class="band page-head"><div class="in"><h1 data-t="galleryTitle">Photos and videos from the centre</h1><p class="lede" data-t="galleryText">Dated pictures of the work as it happens.</p></div></div>
-  <div class="band"><div class="in"><div class="gallery" id="gallery"></div><h2 data-t="newsTitle">Latest from the village</h2><div class="news" id="allNews"></div></div></div>
+  <div class="band"><div class="in"><div class="chips" id="gChips" role="group" aria-label="Filter"></div><div class="wall" id="picWall"></div><h2 data-t="newsTitle">Latest from the village</h2><div class="news" id="allNews"></div></div></div>
 </section>
 
 <!-- ABOUT -->
@@ -332,13 +355,14 @@
 <!-- POLICIES -->
 <section id="v-policies" class="view" hidden>
   <div class="band page-head"><div class="in"><h1 data-t="policiesTitle">Policies</h1><p class="lede" data-t="policiesText">Terms of use, privacy, and our donation and refund policy.</p></div></div>
-  <div class="band"><div class="in prose" id="policies"></div></div>
+  <div class="band"><div class="in prose" id="polBody"></div></div>
 </section>
 
 <!-- CONTACT -->
 <section id="v-contact" class="view" hidden>
   <div class="band page-head"><div class="in"><h1 data-t="contactTitle">Contact us</h1><p class="lede" data-t="contactText">Questions about a project, a receipt or a payment? Message us and a committee member will reply.</p></div></div>
   <div class="band"><div class="in two"><div id="cDetails"></div><div id="cConcern"></div></div></div>
+  <div class="visit"><div class="visit-map" id="cMap"></div><div class="visit-info"><h2 data-t="visitTitle">Come and see it</h2><p data-t="visitText"></p><div id="cInfo"></div></div></div>
 </section>
 
 <div class="band wash" id="followBand" hidden><div class="in"><h2 data-t="followTitle">Follow the centre</h2><div class="row" id="follow"></div></div></div>
@@ -354,6 +378,7 @@
     <nav aria-label="Footer">
       <a href="#projects" data-t="navProjects">Projects</a>
       <a href="#transparency" data-t="navLedger">Where the money goes</a>
+      <a href="#visit" data-t="navVisit">Visit</a>
       <a href="#about" data-t="navAbout">About</a>
       <a href="#contact" data-t="navContact">Contact</a>
       <a href="press.html" data-t="navPress">Press and sharing</a>
@@ -365,6 +390,12 @@
     </div>
   </div>
 </footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="vCap">
+  <div class="v-media" id="vMedia"></div>
+  <p class="v-cap" id="vCap"></p>
+  <div class="v-bar"><button type="button" id="vPrev" class="btn ghost"></button><button type="button" id="vNext" class="btn ghost"></button><button type="button" id="vClose" class="btn light"></button></div>
+</dialog>
 
 <div class="toast" id="toast" role="status" hidden></div>
 

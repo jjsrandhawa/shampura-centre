@@ -213,7 +213,8 @@ function applyStatic() {
   if (D.hero.image) {
     $('.hero').classList.add('photo');
     $('#sceneWrap').hidden = true;
-    $('#feature').innerHTML = `<figure class="hero-photo${D.settings.peoplePhotos === false ? ' wide' : ''}"><img src="${esc(safe(D.hero.image))}" alt="${esc(L(D.hero.caption) || village())}">${L(D.hero.caption) ? `<figcaption>${esc(L(D.hero.caption))}</figcaption>` : ''}</figure>`;
+    $('#feature').innerHTML = D.hero.panes ? `<div class="window">${D.hero.panes.map(p => `<span class="pane"><img src="${esc(safe(p.src))}" alt="${esc(L(p.alt))}" style="object-position:${esc(p.pos || '50% 50%')}"></span>`).join('')}</div>`
+      : `<figure class="hero-photo"><img src="${esc(safe(D.hero.image))}" alt="${esc(L(D.hero.caption) || village())}">${L(D.hero.caption) ? `<figcaption>${esc(L(D.hero.caption))}</figcaption>` : ''}</figure>`;
   }
 }
 
@@ -232,17 +233,18 @@ function projectCard(id) {
     </div></article>`;
 }
 function servicesHtml() {
-  return (D.services || []).map(v => `<div class="service">${icon(v.icon)}<div><h3>${esc(L(v.title))}</h3><p>${esc(L(v.text))}</p></div></div>`).join('');
+  const all = D.services || [], seen = all.filter(v => v.photo), rest = all.filter(v => !v.photo);
+  return `<div class="does">${seen.map(v => `<article class="do"><img src="${esc(safe(v.photo))}" alt="" loading="lazy"${v.pos ? ` style="object-position:${esc(v.pos)}"` : ''}><div><h3>${esc(L(v.title))}</h3><p>${esc(L(v.text))}</p></div></article>`).join('')}</div>
+  <div class="services">${rest.map(v => `<div class="service">${icon(v.icon)}<div><h3>${esc(L(v.title))}</h3><p>${esc(L(v.text))}</p></div></div>`).join('')}</div>`;
 }
-function storyCard(st) {
-  const mediaHtml = st.youtube ? `<a class="yt" href="https://www.youtube.com/watch?v=${esc(st.youtube)}" target="_blank" rel="noopener">▶ ${esc(t('watchVideo'))}</a>`
-    : st.video ? `<video src="${esc(safe(st.video))}" ${st.photo ? `poster="${esc(safe(st.photo))}"` : ''} controls preload="none"></video>`
-    : st.photo ? `<img src="${esc(safe(st.photo))}" alt="${esc(st.name)}" loading="lazy">` : '';
-  return `<figure class="story">${mediaHtml}<blockquote>${esc(L(st.quote))}</blockquote><figcaption><b>${esc(st.name)}</b>${L(st.detail) ? ' · ' + esc(L(st.detail)) : ''}</figcaption></figure>`;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l16-9.5z"/></svg>';
+const ARROW = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}"/></svg>`;
+function storyCard(st, i) {
+  return `<button type="button" class="face" data-story="${i}"><span class="shot"><img src="${esc(safe(st.photo))}" alt="" loading="lazy"><span class="go">${PLAY}</span></span><b>${esc(L(st.name))}</b><small><span class="sr">${esc(t('play'))}. </span>${esc(t('secs', { n: st.seconds }))}</small></button>`;
 }
 function storiesHtml(filter) {
   const list = (D.stories || []).filter(st => !filter || st.project === filter);
-  if (list.length) return list.map(storyCard).join('');
+  if (list.length) return list.map(st => storyCard(st, D.stories.indexOf(st))).join('');
   if (!D.settings.demo || filter) return '';
   return ['storySlot1', 'storySlot2', 'storySlot3'].map(k => `<div class="story slot"><b>${esc(t(k))}</b><span>${esc(t('storySlotT'))}</span></div>`).join('');
 }
@@ -267,6 +269,7 @@ function home() {
   $('#homeMoney').innerHTML = `<div class="money-2"><div><p class="huge">${inr(M.spent)}</p><p>${esc(t('moneySpentLine'))}</p><p>${esc(t('moneyFamily', { a: inr(M.received) }))}</p></div>${barRows(catRows())}</div>`;
   ways();
   $('#homeNews').innerHTML = featuredNews();
+  tourText(); visit();
   const sh = storiesHtml();
   $('#homeStories').innerHTML = sh; $('#storiesBand').hidden = !sh;
   const mem = D.about.memorial;
@@ -695,15 +698,132 @@ function tip(e) {
 }
 
 /* ---------- gallery, about, policies, contact, footer ---------- */
+let wall = 'all';
 function gallery() {
-  const items = [...D.gallery];
-  for (const u of D.updates) for (const m of (u.media || [])) if (!items.some(g => g.src && g.src === m.src)) items.push({ ...m, caption: m.alt || u.title });
-  $('#gallery').innerHTML = items.length ? items.map(g => `<figure>${g.type === 'video' ? `<video src="${esc(safe(g.src))}" ${g.poster ? `poster="${esc(safe(g.poster))}"` : ''} controls preload="none"></video>`
-    : g.type === 'youtube' ? `<a class="yt" href="https://www.youtube.com/watch?v=${esc(g.id)}" target="_blank" rel="noopener">▶ ${esc(t('watchVideo'))}</a>`
-    : `<img src="${esc(safe(g.src))}" alt="${esc(L(g.caption))}" loading="lazy">`}<figcaption>${esc(L(g.caption))}</figcaption></figure>`).join('')
-    : `<p class="empty">${esc(t('noPhotos'))}</p>`;
+  const G4 = [['all', 'gAll'], ['class', 'gClass'], ['cert', 'gCert'], ['place', 'gPlace'], ['video', 'gVideo']];
+  $('#gChips').innerHTML = G4.map(([k, w]) => `<button type="button" data-wall="${k}" aria-pressed="${k === wall}">${esc(t(w))}</button>`).join('');
+  $('#picWall').innerHTML = D.gallery.map((g, i) => wall !== 'all' && g.group !== wall ? '' : `<button type="button" class="tilep" data-pic="${i}"><span class="im"><img src="${esc(safe(g.thumb || g.poster || g.src))}" alt="" loading="lazy">${g.type === 'video' ? `<span class="go">${PLAY}${esc(t('secs', { n: g.seconds }))}</span>` : ''}</span><span class="c">${esc(L(g.caption))}</span></button>`).join('') || `<p class="empty">${esc(t('noPhotos'))}</p>`;
   $('#allNews').innerHTML = news(D.updates.slice().sort((a, b) => b.date.localeCompare(a.date)));
 }
+
+/* ---------- viewer: one full-screen window for every photo and video ---------- */
+const V = { list: [], i: 0, back: null };
+function openViewer(list, i) {
+  V.list = list; V.i = i; V.back = document.activeElement;
+  $('#vPrev').innerHTML = ARROW(-1); $('#vNext').innerHTML = ARROW(1); $('#vPrev').setAttribute('aria-label', t('prev')); $('#vNext').setAttribute('aria-label', t('next')); $('#vClose').textContent = t('close');
+  $('#vPrev').hidden = $('#vNext').hidden = list.length < 2;
+  $('#viewer').showModal(); showItem(); $('#vClose').focus();
+}
+function showItem() {
+  const g = V.list[V.i], cap = L(g.caption);
+  if (g.type === 'video') {
+    $('#vMedia').innerHTML = `<video src="${esc(safe(g.src))}" poster="${esc(safe(g.poster))}" controls autoplay playsinline${g.silent ? ' muted' : ''}>${g.track ? `<track kind="subtitles" srclang="en" label="English" src="${esc(safe(g.track))}" default>` : ''}</video>`;
+    const v = $('#vMedia video'), on = () => { if (v.textTracks[0]) v.textTracks[0].mode = 'showing'; };
+    on(); v.addEventListener('loadedmetadata', on, { once: true }); v.play().catch(() => { /* the visitor presses play */ });
+  } else $('#vMedia').innerHTML = `<img src="${esc(safe(g.src))}" alt="${esc(cap)}">`;
+  $('#vCap').innerHTML = `${esc(cap)}${g.silent || g.track ? ` <small>· ${esc(t(g.silent ? 'silentNote' : 'subsNote'))}</small>` : ''}`;
+}
+const stepViewer = d => { V.i = (V.i + d + V.list.length) % V.list.length; showItem(); };
+$('#vPrev').addEventListener('click', () => stepViewer(-1));
+$('#vNext').addEventListener('click', () => stepViewer(1));
+const closeViewer = () => { $('#vMedia').innerHTML = ''; $('#viewer').close(); V.back?.focus?.({ preventScroll: true }); };
+$('#vClose').addEventListener('click', closeViewer);
+$('#viewer').addEventListener('click', e => { if (e.target.id === 'vMedia') closeViewer(); });
+$('#viewer').addEventListener('keydown', e => { if (e.target.tagName === 'VIDEO' || V.list.length < 2) return; if (e.key === 'ArrowLeft') stepViewer(-1); if (e.key === 'ArrowRight') stepViewer(1); });
+$('#viewer').addEventListener('close', () => { if (!$('#viewer').open) $('#vMedia').innerHTML = ''; });   // Escape key
+const storyItems = () => D.stories.map(st => ({ type: 'video', src: st.video, poster: st.photo, track: st.track, caption: st.name }));
+
+/* ---------- walk around the centre (3D, with photographs when 3D is not available) ---------- */
+const stopPic = (n, size) => n.startsWith('m:') ? `assets/media/photos/${n.slice(2)}${size === 'l' ? '' : '-480'}.jpg` : `assets/photos/centre/${n}${size === 'l' ? '' : '-640'}.webp`;
+const TR = { i: -1, api: null, state: 'off', pins: {} };
+const canGL = (() => { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch (e) { return false; } })();
+const night = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark';
+function tourText() {
+  $('#tourText').textContent = t(canGL && TR.state !== 'flat' ? 'tourText' : 'tourTextFlat');
+  $('#stops').innerHTML = [{ id: 'all', title: { en: STR.en.tourAll, pa: STR.pa.tourAll } }, ...D.tour].map((s, k) => `<button type="button" data-stop="${k - 1}" aria-pressed="${k - 1 === TR.i}">${esc(L(s.title))}</button>`).join('');
+  $('#pins').innerHTML = D.tour.map((s, k) => `<button type="button" class="pin" tabindex="-1" data-stop="${k}" data-pin="${esc(s.id)}"><span>${esc(L(s.title))}</span></button>`).join('');
+  TR.pins = Object.fromEntries($$('#pins .pin').map(p => [p.dataset.pin, p]));
+  $$('#zoom button').forEach((b, k) => b.setAttribute('aria-label', t(k ? 'zoomOut' : 'zoomIn')));
+  stopCard(); TR.api?.redraw?.();
+}
+function stopCard() {
+  const s = D.tour[TR.i], n = D.tour.length;
+  $('#stop').className = 'stop' + (s ? '' : ' intro');
+  $('#stop').innerHTML = s ? `<button type="button" class="stop-pic" data-photos="${TR.i}"><img src="${esc(stopPic(s.photos[0]))}" alt="${esc(L(s.title))}"><b>${esc(t('tourPhotos'))}${s.photos.length > 1 ? ' · ' + s.photos.length : ''}</b></button>
+    <div class="stop-txt"><h3>${esc(L(s.title))}</h3><p>${esc(L(s.text))}</p><div class="stop-nav"><button type="button" class="btn ghost arrow" data-dir="-1" aria-label="${esc(t('tourPrev'))}">${ARROW(-1)}</button><small>${esc(t('stopOf', { n: TR.i + 1, all: n }))}</small><button type="button" class="btn give" data-dir="1" aria-label="${esc(t('tourNext'))}"><span>${esc(L((D.tour[TR.i + 1] || { title: { en: STR.en.tourAll, pa: STR.pa.tourAll } }).title))}</span>${ARROW(1)}</button></div></div>`
+    : `<div class="stop-txt"><h3>${esc(t('tourIntroT'))}</h3><p>${esc(t('tourIntro'))}</p><div class="stop-nav"><button type="button" class="btn give" data-dir="1">${esc(t('tourStart'))}</button></div></div>`;
+}
+function goStop(i, focus) {
+  const n = D.tour.length; TR.i = i >= n || i < -1 ? -1 : i;
+  $$('#stops button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.stop === TR.i));
+  const on = $('#stops [aria-pressed=true]'), wrap = $('.stops-wrap');
+  if (on && wrap.scrollWidth > wrap.clientWidth) wrap.scrollTo({ left: on.offsetLeft - wrap.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
+  stopCard();
+  if (focus) $(`#stop [data-dir="${focus}"]`)?.focus({ preventScroll: true });
+  if (TR.api) TR.api.go(D.tour[TR.i]?.id || 'all');
+  else if (TR.state === 'flat') $('#stagePic').src = TR.i < 0 ? 'assets/centre-3d-poster.webp' : stopPic(D.tour[TR.i].photos[0], 'l');
+}
+function flatTour() { TR.state = 'flat'; $('#stageLoad').hidden = $('#stageOpen').hidden = true; tourText(); goStop(TR.i); }
+async function load3d() {
+  if (TR.state !== 'off') return;
+  TR.state = 'loading'; $('#stageOpen').hidden = true; $('#stageLoad').textContent = t('tourLoading'); $('#stageLoad').hidden = false;
+  try {
+    const { createCentre } = await import(new URL('assets/centre-3d.js', document.baseURI).href);
+    const api = await createCentre($('#stage'), {
+      night: night(),
+      shift: (w, h) => w > 860 ? [-Math.min(190, w * .13), 0] : [0, 0],
+      pin(id, x, y, vis, now) { const p = TR.pins[id]; if (!p) return; p.classList.toggle('show', vis); p.classList.toggle('now', now); if (vis) p.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
+    });
+    TR.api = api; TR.state = 'on'; $('#stage').classList.add('on'); $('#zoom').hidden = false; $('#stageLoad').hidden = true;
+    const hidePic = () => { $('#stagePic').hidden = true; };   // only once the 3D has fully faded in
+    api.canvas.addEventListener('transitionend', hidePic, { once: true }); setTimeout(hidePic, 6000);
+    if (TR.i >= 0) api.go(D.tour[TR.i].id);
+    matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => api.setMode(night()));
+    new MutationObserver(() => api.setMode(night())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  } catch (e) { console.warn('3D view not available, showing photographs:', e); flatTour(); }
+}
+function tourInit() {
+  if (!canGL) return flatTour();
+  if (navigator.connection?.saveData) { $('#stageOpen').hidden = false; return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); load3d(); } }, { rootMargin: '500px' });
+  io.observe($('#stage'));
+}
+
+/* ---------- visit: opening hours, way in, drawn map ---------- */
+const DAYS = { en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], pa: ['ਐਤਵਾਰ', 'ਸੋਮਵਾਰ', 'ਮੰਗਲਵਾਰ', 'ਬੁੱਧਵਾਰ', 'ਵੀਰਵਾਰ', 'ਸ਼ੁੱਕਰਵਾਰ', 'ਸ਼ਨੀਵਾਰ'] };
+function openState(now = new Date()) {
+  const h = D.place.hours, ist = new Date(now.getTime() + 330 * 6e4), day = ist.getUTCDay(), min = ist.getUTCHours() * 60 + ist.getUTCMinutes(), m = s => { const [a, b] = s.split(':'); return a * 60 + +b; };
+  if (h.days.includes(day)) { if (min >= m(h.from) && min < m(h.to)) return { open: true, text: t('openNow') }; if (min < m(h.from)) return { open: false, text: t('openLater') }; }
+  let d = day; do d = (d + 1) % 7; while (!h.days.includes(d));
+  return { open: false, text: t('openTomorrow', { day: DAYS[lang][d] }) };
+}
+const mapSvg = () => `<svg class="map" viewBox="350 -70 860 970" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t('mapAlt'))}">
+  <g fill="var(--m-field2)"><path d="M-200-200H380L486 250 330 420-200 300Z"/><path d="M700 170 1010-200H1600V40L1344 147 1120 330 900 180Z"/><path d="M-200 520 450 440 640 660 420 1100H-200Z"/><path d="M1000 560 1300 300 1700 200V700L1180 640Z"/></g>
+  <g stroke="var(--m-line)" stroke-width="2.5" fill="none" opacity=".8">${[...Array(15)].map((_, i) => `<path d="M${-150 + i * 34} -100 L${20 + i * 34} 300"/><path d="M${880 + i * 38} ${-160 + i * 4} L${800 + i * 38} 170"/>`).join('')}</g>
+  <path d="M780 760Q820 664 930 660T1096 750 1120 900 1000 1090 760 1060 740 880Z" fill="var(--m-village)"/>
+  <g fill="var(--tile)" opacity=".5">${[[830, 770], [880, 740], [935, 735], [985, 760], [1035, 790], [850, 830], [905, 805], [960, 815], [1015, 850], [815, 880], [870, 880], [1060, 850]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="${20 + i % 3 * 5}" height="${17 + i % 2 * 6}" rx="2" transform="rotate(${-38 + i * 3} ${x} ${y})"/>`).join('')}</g>
+  <path d="M330 1090 538 890 896 506Q1100 320 1344 147L1600-60" fill="none" stroke="var(--m-road)" stroke-width="27"/><path d="M330 1090 538 890 896 506Q1100 320 1344 147L1600-60" fill="none" stroke="var(--sar)" stroke-width="13"/>
+  <path d="M250-120 333 19 410 154 486 250 582 384 736 608 790 628" fill="none" stroke="var(--m-road)" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M448 198Q540 190 640 160L690 128" fill="none" stroke="var(--m-road)" stroke-width="10"/>
+  <path d="M785 624 736 608 582 384 486 250 448 198Q540 190 640 160L686 131" fill="none" stroke="var(--phul)" stroke-width="6" stroke-dasharray="3 13" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#4f7f45">${[...Array(9)].map((_, i) => `<circle cx="${478 + i * 21}" cy="${212 - i * 5 + (i > 5 ? -(i - 5) * 4 : 0)}" r="8"/>`).join('')}</g>
+  <text transform="translate(992 392) rotate(-41)" text-anchor="middle">NH 354 · ${esc(t('mDbn'))} →</text>
+  <text transform="translate(612 780) rotate(-47)" text-anchor="middle" class="soft">← ${esc(t('mAsr'))}</text>
+  <text x="942" y="716" text-anchor="middle">${esc(t('mVillage'))}</text>
+  <g transform="translate(701 118)"><path d="M0 0C-9-26-44-44-44-80A44 44 0 0 1 44-80C44-44 9-26 0 0Z" fill="var(--phul)"/><path d="M-20-62V-84C-20-88-17-91-13-91C-12-97-6-101 0-103C6-101 12-97 13-91C17-91 20-88 20-84V-62Z" fill="#fff"/></g>
+  <text x="640" y="70" text-anchor="end" style="font:800 36px var(--f-head)">${esc(t('mCentre'))}</text>
+</svg><div class="sat"><button type="button" class="btn ghost" data-sat>${esc(t('satellite'))}</button><small>${esc(t('satelliteNote'))}</small></div>`;
+function visit() {
+  const p = D.place, o = openState(), addr = L(D.org.contact.address), dir = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+  const info = `<p class="open-now${o.open ? ' yes' : ''}"><i></i>${esc(o.text)}</p><p>${esc(t('hours'))}</p>
+    <p class="addr">${esc(addr)}</p>
+    <div class="row"><a class="btn give" href="${esc(dir)}" target="_blank" rel="noopener">${esc(t('directions'))}</a><button type="button" class="btn ghost" data-copy="${esc(addr + '\n' + D.org.mapUrl)}">${esc(t('copyAddress'))}</button><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(t('shareWaText', { url: D.org.mapUrl }))}" target="_blank" rel="noopener">${esc(t('shareWa'))}</a></div>
+    <h3>${esc(t('fromTitle'))}</h3><dl class="from">${p.from.map(f => `<div><dt>${esc(L(f.name))}</dt><dd>${esc(L(f.time))}</dd></div>`).join('')}</dl>
+    <h3>${esc(t('routeTitle'))}</h3><ol class="way-in">${L_(p.route).map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  $('#visitInfo').innerHTML = $('#cInfo').innerHTML = info;
+  for (const m of [$('#visitMap'), $('#cMap')]) if (!m.querySelector('iframe')) m.innerHTML = mapSvg();
+}
+const L_ = v => v[lang] || v.en;
 function about() {
   $('#aStory').innerHTML = (D.about.story[lang] || D.about.story.en).map(p => `<p class="lede">${esc(p)}</p>`).join('');
   const mem = D.about.memorial;
@@ -724,7 +844,7 @@ function policies() {
   const c = D.org.contact;
   const vars = { org: D.org.legal.entity || L(D.org.name) + ' (' + village() + ')', email: c.email || t('contactBelow'), grievance: c.grievance || c.email || t('contactBelow'), date: fmtD(D.settings.lastUpdated) };
   const sec = (id, h, body) => `<h2 id="${id}">${esc(t(h))}</h2>${t(body, vars).split('\n\n').map(p => p.startsWith('- ') ? `<ul>${p.split('\n').map(li => `<li>${esc(li.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${esc(p)}</p>`).join('')}`;
-  $('#policies').innerHTML = (lang === 'pa' ? `<p class="note">${esc(t('policyLang'))}</p>` : '') +
+  $('#polBody').innerHTML = (lang === 'pa' ? `<p class="note">${esc(t('policyLang'))}</p>` : '') +
     (D.settings.demo ? `<p class="small">${esc(t('polDraft', vars))}</p>` : '') +
     sec('terms', 'polTermsH', 'polTerms') + sec('privacy', 'polPrivacyH', 'polPrivacy') + sec('refunds', 'polRefundH', 'polRefund');
 }
@@ -733,13 +853,11 @@ function contact() {
   const rows = [
     c.whatsapp && `<p><a class="btn give" href="https://wa.me/${esc(c.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(t('waUs'))}</a></p><p class="small">WhatsApp: +${esc(c.whatsapp.replace(/\D/g, ''))}</p>`,
     c.phone && `<p><b>${esc(t('phone'))}:</b> ${esc(c.phone)}</p>`,
-    c.email && `<p><b>${esc(t('email'))}:</b> <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`,
-    L(c.address) && `<p><b>${esc(t('address'))}:</b> ${esc(L(c.address))}</p>`
+    c.email && `<p><b>${esc(t('email'))}:</b> <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`
   ].filter(Boolean);
   const soc = [['Facebook', s.facebook], ['Instagram', s.instagram], ['YouTube', s.youtube], [t('waChannel'), s.whatsappChannel]].filter(x => x[1]);
   $('#cDetails').innerHTML = `<h2>${esc(t('reachUs'))}</h2>${rows.length ? rows.join('') : `<p class="empty">${esc(t('contactTba'))}</p>`}
-    ${soc.length ? `<p class="row">${soc.map(([n, u]) => `<a class="btn ghost" href="${esc(safe(u))}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</p>` : ''}
-    <p><a href="${esc(safe(D.org.mapUrl))}" target="_blank" rel="noopener">${esc(t('mapLink', { village: village() }))}</a></p>`;
+    ${soc.length ? `<p class="row">${soc.map(([n, u]) => `<a class="btn ghost" href="${esc(safe(u))}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</p>` : ''}`;
   $('#cConcern').innerHTML = `<h2>${esc(t('concernTitle'))}</h2><p>${esc(t('concernText'))}</p><p><b>${esc(t('grievanceContact'))}:</b> ${c.grievance ? esc(c.grievance) : `<span class="tba">${esc(t('tba'))}</span>`}</p><p class="note">${esc(t('scamNote'))}</p>`;
 }
 const SOC = () => { const s = D.org.social; return [['Instagram', s.instagram], ['Facebook', s.facebook], ['YouTube', s.youtube], [t('waChannel'), s.whatsappChannel]].filter(x => safe(x[1])); };
@@ -763,16 +881,17 @@ function route(keepScroll) {
   if (h.startsWith('project-')) { view = 'project'; arg = h.slice(8); }
   else if (h.startsWith('donate-')) { view = 'donate'; arg = h.slice(7); }
   else if (['terms', 'privacy', 'refunds'].includes(h)) { view = 'policies'; arg = h; }
+  const spot = ['tour', 'visit'].includes(h) ? h : '';
   if (!TITLES[view]) view = 'home';
   for (const v of $$('.view')) v.hidden = v.id !== 'v-' + view;
   if (view === 'project') projectDetail(arg);
   if (view === 'donate') { if (arg && M.by[arg] && !M.by[arg].p.hidden) G.project = arg; pickAmount(); donate(); }
-  const navHref = '#' + (view === 'project' ? 'projects' : view);
+  const navHref = '#' + (spot || (view === 'project' ? 'projects' : view));
   $$('#nav a').forEach(a => { if (a.getAttribute('href') === navHref) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
   const name = view === 'project' && M.by[arg] ? L(M.by[arg].p.title) : t(TITLES[view]);
   document.title = `${name} · ${L(D.org.name)} ${village()}`;
-  if (!keepScroll) { if (view === 'policies' && arg) document.getElementById(arg)?.scrollIntoView(); else window.scrollTo(0, 0); }
+  if (!keepScroll) { if (view === 'policies' && arg) document.getElementById(arg)?.scrollIntoView(); else if (spot) { document.getElementById(spot).scrollIntoView(); if (spot === 'tour') load3d(); } else window.scrollTo(0, 0); }
   if (view === 'transparency') requestAnimationFrame(drawChart);
 }
 function renderAll() {
@@ -786,6 +905,15 @@ document.addEventListener('click', e => {
   const w = e.target.closest('[data-who]'); if (w) { G.who = w.dataset.who; G.decl = false; sess.set('who', G.who); }
   const a = e.target.closest('#gAmounts [data-a]'); if (a) { G.amount = +a.dataset.a; donateAmounts(); donatePay(); $(`#gAmounts [data-a="${G.amount}"]`)?.focus(); return; }
   const mth = e.target.closest('.methods [data-m]'); if (mth) { G.method = mth.dataset.m; donatePay(); $(`.methods [data-m="${G.method}"]`)?.focus(); return; }
+  const st = e.target.closest('[data-story]'); if (st) { openViewer(storyItems(), +st.dataset.story); return; }
+  const wl = e.target.closest('[data-wall]'); if (wl) { wall = wl.dataset.wall; gallery(); $(`#gChips [data-wall="${wall}"]`)?.focus(); return; }
+  const pc = e.target.closest('[data-pic]'); if (pc) { const shown = $$('#picWall [data-pic]').map(b => D.gallery[+b.dataset.pic]); openViewer(shown, shown.indexOf(D.gallery[+pc.dataset.pic])); return; }
+  const ph = e.target.closest('[data-photos]'); if (ph) { const s = D.tour[+ph.dataset.photos]; openViewer(s.photos.map(n => ({ type: 'photo', src: stopPic(n, 'l'), caption: s.title })), 0); return; }
+  const dr = e.target.closest('#stop [data-dir]'); if (dr) { load3d(); goStop(TR.i + +dr.dataset.dir, dr.dataset.dir); return; }
+  const sp = e.target.closest('[data-stop]'); if (sp) { load3d(); goStop(+sp.dataset.stop); return; }
+  const zm = e.target.closest('[data-zoom]'); if (zm) { TR.api?.zoom(+zm.dataset.zoom); return; }
+  if (e.target.closest('#stageOpen')) { load3d(); return; }
+  const sat = e.target.closest('[data-sat]'); if (sat) { sat.closest('.visit-map').innerHTML = `<iframe title="${esc(t('satellite'))}" src="https://www.google.com/maps?q=${D.place.lat},${D.place.lng}&t=k&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`; return; }
   const f = e.target.closest('#projFilter [data-f]'); if (f) { projFilter = f.dataset.f; projects(); $(`#projFilter [data-f="${projFilter}"]`)?.focus(); return; }
 });
 for (const b of ['#lang', '#lang2']) $(b).addEventListener('click', () => {
@@ -835,7 +963,7 @@ chartBox.addEventListener('focusin', tip);
 chartBox.addEventListener('focusout', () => { $('#tTip').hidden = true; });
 const chartObserver = new ResizeObserver(() => drawChart());
 chartObserver.observe($('#tSvg'));
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => route());
 
 /* ---------- optional live data from published Google Sheets (CSV) ---------- */
 function parseCSV(text) {
@@ -909,6 +1037,8 @@ async function loadSheets() {
 
 renderAll();
 route();
+tourInit();
+setInterval(visit, 6e5);
 loadSheets();
 
 // Optional visitor counts without cookies: put your GoatCounter code in settings.goatcounter
