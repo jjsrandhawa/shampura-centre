@@ -13,13 +13,13 @@ window.SITE = {
     demo: false,
     notice: { en: "Giving opens soon. Leave a pledge and we'll send you the link.", pa: "ਦਾਨ ਜਲਦੀ ਸ਼ੁਰੂ ਹੋਵੇਗਾ। ਵਾਅਦਾ ਕਰੋ, ਅਸੀਂ ਲਿੰਕ ਭੇਜਾਂਗੇ।" },  // set both to "" when payments.js is live
     defaultLang: "en",
-    siteUrl: "https://jjsrandhawa.github.io/shampura-centre/",                   // live address, e.g. "https://shampura.merapind360.org/"
+    siteUrl: "https://shampura.org/",                   // live address
     lastUpdated: "2026-12-14",
     // Rupees per unit of foreign currency (approximate). Update monthly.
     fx: { USD: 92.5, CAD: 64.1, GBP: 118.1, AUD: 60, EUR: 98.8, NZD: 49.6, SGD: 71 },   // open.er-api.com, 22 Dec 2026
     // false hides every photo and clip in which people can be recognised (file names starting ceremony-, notice-board, centre-building)
     // and uses the exterior view instead. Turn on only when signed consent is held for everyone in them.
-    peoplePhotos: false,
+    peoplePhotos: true,             // cleared for public use by JJ, 22 December 2026
     goatcounter: "",               // free, cookie-less visitor counts: your code at goatcounter.com
     sheets: { donations: "", expenses: "", allocations: "" },
     ledgerNote: {
@@ -62,11 +62,42 @@ window.SITE = {
       phone: "+91 98151 32877, +91 94201 28066, +91 97792 84125",   // from the centre's signboard
       email: "",
       grievance: "",               // name or email of the person who handles complaints and data requests
-      address: { en: "", pa: "" }
+      address: { en: "Shampura, near Ramdas, Tehsil Dera Baba Nanak, District Gurdaspur, Punjab 143604", pa: "ਸ਼ਾਮਪੁਰਾ, ਨੇੜੇ ਰਮਦਾਸ, ਤਹਿਸੀਲ ਡੇਰਾ ਬਾਬਾ ਨਾਨਕ, ਜ਼ਿਲ੍ਹਾ ਗੁਰਦਾਸਪੁਰ, ਪੰਜਾਬ 143604" }
     },
-    social: { facebook: "", instagram: "", youtube: "", whatsappChannel: "" },
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Shampura%2C+Gurdaspur%2C+Punjab"
+    social: { facebook: "https://www.facebook.com/profile.php?id=61597668161453", instagram: "https://www.instagram.com/shampuracentre/", youtube: "", whatsappChannel: "" },
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=31.9842327%2C74.9278461"
   },
+
+  // WHERE THE CENTRE IS. The pin was given by JJ on 22 December 2026: the centre stands a little north-west of the village.
+  // Opening hours are from the sign at the centre. Drive times are from Google Maps.
+  place: {
+    lat: 31.9842327, lng: 74.9278461, plus: "XWMH+M4X Ramdas, Punjab",
+    hours: { from: "09:00", to: "17:00", days: [1, 2, 3, 4, 5, 6] },     // 0 = Sunday
+    route: {
+      en: ["Take NH 354, the Dera Baba Nanak to Ajnala road, to Shampura.", "At the village, turn north-west onto the side road and go about 250 metres.", "Turn right onto the paved drive lined with trees. The gate is at the end, about 130 metres on."],
+      pa: ["ਡੇਰਾ ਬਾਬਾ ਨਾਨਕ ਤੋਂ ਅਜਨਾਲਾ ਵਾਲੀ ਸੜਕ (NH 354) ਤੋਂ ਸ਼ਾਮਪੁਰਾ ਪਹੁੰਚੋ।", "ਪਿੰਡ ਕੋਲੋਂ ਉੱਤਰ-ਪੱਛਮ ਵੱਲ ਛੋਟੀ ਸੜਕ 'ਤੇ ਮੁੜੋ ਅਤੇ ਲਗਭਗ 250 ਮੀਟਰ ਜਾਓ।", "ਸੱਜੇ ਹੱਥ ਰੁੱਖਾਂ ਵਾਲੇ ਪੱਕੇ ਰਾਹ 'ਤੇ ਮੁੜੋ। ਲਗਭਗ 130 ਮੀਟਰ ਅੱਗੇ ਗੇਟ ਹੈ।"]
+    },
+    from: [
+      { name: { en: "Dera Baba Nanak", pa: "ਡੇਰਾ ਬਾਬਾ ਨਾਨਕ" }, time: { en: "16 min", pa: "16 ਮਿੰਟ" } },
+      { name: { en: "Amritsar airport", pa: "ਅੰਮ੍ਰਿਤਸਰ ਹਵਾਈ ਅੱਡਾ" }, time: { en: "47 min", pa: "47 ਮਿੰਟ" } },
+      { name: { en: "Batala station", pa: "ਬਟਾਲਾ ਸਟੇਸ਼ਨ" }, time: { en: "52 min", pa: "52 ਮਿੰਟ" } }
+    ]
+  },
+
+  // THE 3D WALK-ROUND. Each id matches a camera position in assets/centre-3d.js. The first photo is shown on the card.
+  tour: [
+    { id: "drive", photos: ["drive", "avenue", "road"], title: { en: "The drive", pa: "ਰੁੱਖਾਂ ਵਾਲਾ ਰਾਹ" }, text: { en: "Turn in here from the village road. Tall eucalyptus trees and wheat fields run beside you to the gate.", pa: "ਪਿੰਡ ਵਾਲੀ ਸੜਕ ਤੋਂ ਇੱਥੇ ਮੁੜੋ। ਗੇਟ ਤੱਕ ਨਾਲ-ਨਾਲ ਉੱਚੇ ਸਫ਼ੈਦੇ ਅਤੇ ਕਣਕ ਦੇ ਖੇਤ ਹਨ।" } },
+    { id: "front", photos: ["gateway", "front", "side"], title: { en: "The entrance", pa: "ਮੁੱਖ ਦਰਵਾਜ਼ਾ" }, text: { en: "Look for the green sign on the roof. The notice board beside the door lists every service.", pa: "ਛੱਤ 'ਤੇ ਲੱਗਾ ਹਰਾ ਬੋਰਡ ਦੇਖੋ। ਦਰਵਾਜ਼ੇ ਕੋਲ ਲੱਗੇ ਬੋਰਡ 'ਤੇ ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ ਲਿਖੀਆਂ ਹਨ।" } },
+    { id: "hall", photos: ["hall", "m:certificate-handover-1"], title: { en: "The hall", pa: "ਹਾਲ" }, text: { en: "Certificates are given here, children gather here, and visitors sit down for tea.", pa: "ਇੱਥੇ ਸਰਟੀਫ਼ਿਕੇਟ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ, ਬੱਚੇ ਇਕੱਠੇ ਹੁੰਦੇ ਹਨ ਅਤੇ ਮਹਿਮਾਨ ਚਾਹ ਪੀਂਦੇ ਹਨ।" } },
+    { id: "library", photos: ["library-2", "library"], title: { en: "Library", pa: "ਲਾਇਬ੍ਰੇਰੀ" }, text: { en: "Books to borrow and a quiet table to study at. There are books for the medical entrance exam too.", pa: "ਪੜ੍ਹਨ ਲਈ ਕਿਤਾਬਾਂ ਅਤੇ ਬੈਠ ਕੇ ਪੜ੍ਹਨ ਲਈ ਸ਼ਾਂਤ ਥਾਂ। ਮੈਡੀਕਲ ਦਾਖ਼ਲਾ ਪ੍ਰੀਖਿਆ ਦੀਆਂ ਕਿਤਾਬਾਂ ਵੀ ਹਨ।" } },
+    { id: "csc", photos: ["csc"], title: { en: "Service desk", pa: "ਸੇਵਾ ਡੈਸਕ" }, text: { en: "Help with government forms, prints and passport photos. You pay the government fee and nothing else.", pa: "ਸਰਕਾਰੀ ਫ਼ਾਰਮ, ਪ੍ਰਿੰਟ ਅਤੇ ਪਾਸਪੋਰਟ ਫ਼ੋਟੋਆਂ ਵਿੱਚ ਮਦਦ। ਸਿਰਫ਼ ਸਰਕਾਰੀ ਫ਼ੀਸ ਲੱਗਦੀ ਹੈ, ਹੋਰ ਕੁਝ ਨਹੀਂ।" } },
+    { id: "office", photos: ["office", "manager-wall"], title: { en: "Manager's office", pa: "ਮੈਨੇਜਰ ਦਾ ਦਫ਼ਤਰ" }, text: { en: "Come here to ask about a course, a form or a fee you cannot pay.", pa: "ਕੋਰਸ, ਫ਼ਾਰਮ ਜਾਂ ਜੇ ਫ਼ੀਸ ਨਾ ਦੇ ਸਕੋ, ਤਾਂ ਇੱਥੇ ਆ ਕੇ ਪੁੱਛੋ।" } },
+    { id: "computers", photos: ["computer-room", "m:computer-certificate"], title: { en: "Computer room", pa: "ਕੰਪਿਊਟਰ ਰੂਮ" }, text: { en: "Nine computers. 45 students have finished the computer course since May 2026.", pa: "ਨੌਂ ਕੰਪਿਊਟਰ। ਮਈ 2026 ਤੋਂ 45 ਵਿਦਿਆਰਥੀ ਕੰਪਿਊਟਰ ਕੋਰਸ ਪੂਰਾ ਕਰ ਚੁੱਕੇ ਹਨ।" } },
+    { id: "tailoring", photos: ["m:tailoring-class-2", "m:tailoring-class-1", "m:tailoring-certificates"], title: { en: "Tailoring", pa: "ਸਿਲਾਈ ਕਲਾਸ" }, text: { en: "Nine sewing machines. 34 girls and women have finished the sewing course since May 2026.", pa: "ਨੌਂ ਸਿਲਾਈ ਮਸ਼ੀਨਾਂ। ਮਈ 2026 ਤੋਂ 34 ਕੁੜੀਆਂ ਅਤੇ ਔਰਤਾਂ ਸਿਲਾਈ ਕੋਰਸ ਪੂਰਾ ਕਰ ਚੁੱਕੀਆਂ ਹਨ।" } },
+    { id: "washrooms", photos: ["washrooms"], title: { en: "Washrooms", pa: "ਗੁਸਲਖ਼ਾਨੇ" }, text: { en: "Separate washrooms for men and women, in the yard at the back.", pa: "ਮਰਦਾਂ ਅਤੇ ਔਰਤਾਂ ਲਈ ਵੱਖਰੇ ਗੁਸਲਖ਼ਾਨੇ, ਪਿਛਲੇ ਵਿਹੜੇ ਵਿੱਚ।" } },
+    { id: "lawn", photos: ["pavilion", "lawn"], title: { en: "Lawn and pavilion", pa: "ਲਾਅਨ ਅਤੇ ਛਤਰੀ" }, text: { en: "A shaded place to sit, looking out over the wheat.", pa: "ਛਾਂ ਵਿੱਚ ਬੈਠਣ ਦੀ ਥਾਂ, ਸਾਹਮਣੇ ਕਣਕ ਦੇ ਖੇਤ।" } },
+    { id: "solar", photos: ["rooftop-sign"], title: { en: "Solar roof", pa: "ਸੋਲਰ ਛੱਤ" }, text: { en: "Solar panels with battery backup power the centre.", pa: "ਸੋਲਰ ਪੈਨਲ ਅਤੇ ਬੈਟਰੀ ਸੈਂਟਰ ਨੂੰ ਬਿਜਲੀ ਦਿੰਦੇ ਹਨ।" } }
+  ],
 
   // Payment routes are loaded from data/payments.js
   payments: {
@@ -82,8 +113,15 @@ window.SITE = {
       en: "This is one village centre in Shampura, 12 km from Dera Baba Nanak. The founding family pays to keep it running, so your gift goes to the next machine, the next pension, the next home.",
       pa: "ਇਹ ਡੇਰਾ ਬਾਬਾ ਨਾਨਕ ਤੋਂ 12 ਕਿਲੋਮੀਟਰ ਦੂਰ ਪਿੰਡ ਸ਼ਾਮਪੁਰਾ ਦਾ ਇੱਕ ਸੈਂਟਰ ਹੈ। ਇਸ ਨੂੰ ਚਲਾਉਣ ਦਾ ਖ਼ਰਚ ਬਾਨੀ ਪਰਿਵਾਰ ਚੁੱਕਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਡਾ ਦਾਨ ਅਗਲੀ ਮਸ਼ੀਨ, ਅਗਲੀ ਪੈਨਸ਼ਨ ਅਤੇ ਅਗਲੇ ਘਰ 'ਤੇ ਲੱਗਦਾ ਹੈ।"
     },
-    image: "assets/photos/centre-building.jpg",
-    caption: { en: "Students with their certificates outside the centre, 5 December 2026", pa: "ਸੈਂਟਰ ਦੇ ਬਾਹਰ ਆਪਣੇ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਨਾਲ ਵਿਦਿਆਰਥੀ, 5 ਦਸੰਬਰ 2026" },
+    image: "assets/photos/centre/side.webp",
+    // The four panes of the window beside the headline. pos moves the crop.
+    panes: [
+      { src: "assets/media/photos/tailoring-class-2.jpg", pos: "87% 50%", alt: { en: "A student ironing cloth in the sewing class", pa: "ਸਿਲਾਈ ਕਲਾਸ ਵਿੱਚ ਕੱਪੜਾ ਪ੍ਰੈੱਸ ਕਰਦੀ ਵਿਦਿਆਰਥਣ" } },
+      { src: "assets/photos/centre/side.webp", pos: "45% 30%", alt: { en: "The centre seen from the lawn", pa: "ਲਾਅਨ ਵੱਲੋਂ ਸੈਂਟਰ" } },
+      { src: "assets/media/posters/testimonial-2.jpg", pos: "50% 40%", alt: { en: "A student of the basic computer course", pa: "ਬੇਸਿਕ ਕੰਪਿਊਟਰ ਕੋਰਸ ਦੀ ਵਿਦਿਆਰਥਣ" } },
+      { src: "assets/media/posters/childrens-assembly.jpg", pos: "50% 70%", alt: { en: "Children raising their hands in the hall", pa: "ਹਾਲ ਵਿੱਚ ਹੱਥ ਖੜ੍ਹੇ ਕਰਦੇ ਬੱਚੇ" } }
+    ],
+    caption: { en: "", pa: "" },
     featured: "skills"
   },
 
@@ -112,13 +150,14 @@ window.SITE = {
 
   servicesIntro: { en: "We take no money for our time or service.", pa: "ਅਸੀਂ ਆਪਣੇ ਸਮੇਂ ਜਾਂ ਸੇਵਾ ਦਾ ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲੈਂਦੇ।" },
   services: [
-    { icon: "book", title: { en: "Courses with certificates", pa: "ਸਰਟੀਫ਼ਿਕੇਟ ਵਾਲੇ ਕੋਰਸ" }, text: { en: "Sewing and computer courses. Classes began in May 2026.", pa: "ਸਿਲਾਈ ਅਤੇ ਕੰਪਿਊਟਰ ਕੋਰਸ। ਕਲਾਸਾਂ ਮਈ 2026 ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਈਆਂ।" } },
+    { icon: "sew", photo: "assets/media/photos/tailoring-class-2.jpg", title: { en: "Sewing course", pa: "ਸਿਲਾਈ ਕੋਰਸ" }, text: { en: "Nine machines and a certificate at the end. 34 girls and women have finished since May 2026.", pa: "ਨੌਂ ਮਸ਼ੀਨਾਂ ਅਤੇ ਅੰਤ ਵਿੱਚ ਸਰਟੀਫ਼ਿਕੇਟ। ਮਈ 2026 ਤੋਂ 34 ਕੁੜੀਆਂ ਅਤੇ ਔਰਤਾਂ ਨੇ ਕੋਰਸ ਪੂਰਾ ਕੀਤਾ।" } },
+    { icon: "computer", photo: "assets/media/photos/computer-certificate.jpg", pos: "50% 48%", title: { en: "Computer course", pa: "ਕੰਪਿਊਟਰ ਕੋਰਸ" }, text: { en: "Basic and diploma courses. 45 students have finished since May 2026.", pa: "ਬੇਸਿਕ ਅਤੇ ਡਿਪਲੋਮਾ ਕੋਰਸ। ਮਈ 2026 ਤੋਂ 45 ਵਿਦਿਆਰਥੀਆਂ ਨੇ ਕੋਰਸ ਪੂਰਾ ਕੀਤਾ।" } },
     { icon: "health", title: { en: "Saturday e-clinic", pa: "ਸ਼ਨੀਵਾਰ ਦੀ ਈ-ਕਲੀਨਿਕ" }, text: { en: "An e-clinic is held at the centre every Saturday.", pa: "ਹਰ ਸ਼ਨੀਵਾਰ ਸੈਂਟਰ ਵਿੱਚ ਈ-ਕਲੀਨਿਕ ਲਗਾਈ ਜਾਂਦੀ ਹੈ।" } },
     { icon: "leaf", title: { en: "Free soil testing", pa: "ਮੁਫ਼ਤ ਮਿੱਟੀ ਜਾਂਚ" }, text: { en: "Farmers get their soil tested free of charge.", pa: "ਕਿਸਾਨਾਂ ਲਈ ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਮੁਫ਼ਤ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।" } },
-    { icon: "desk", title: { en: "Government paperwork", pa: "ਸਰਕਾਰੀ ਕਾਗਜ਼ੀ ਕੰਮ" }, text: { en: "Gram Suvidha Kendra work for the government fee only. If you cannot pay the fee, the manager will help.", pa: "ਗ੍ਰਾਮ ਸੁਵਿਧਾ ਕੇਂਦਰ ਦੇ ਕੰਮ ਸਿਰਫ਼ ਸਰਕਾਰੀ ਫ਼ੀਸ 'ਤੇ। ਫ਼ੀਸ ਨਾ ਦੇ ਸਕੋ ਤਾਂ ਮੈਨੇਜਰ ਮਦਦ ਕਰਦਾ ਹੈ।" } },
+    { icon: "desk", photo: "assets/photos/centre/csc-640.webp", title: { en: "Government forms", pa: "ਸਰਕਾਰੀ ਫ਼ਾਰਮ" }, text: { en: "For the government fee only. If you cannot pay it, the manager will help.", pa: "ਸਿਰਫ਼ ਸਰਕਾਰੀ ਫ਼ੀਸ 'ਤੇ। ਫ਼ੀਸ ਨਾ ਦੇ ਸਕੋ ਤਾਂ ਮੈਨੇਜਰ ਮਦਦ ਕਰਦਾ ਹੈ।" } },
     { icon: "print", title: { en: "Prints and photos for students", pa: "ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਪ੍ਰਿੰਟ ਅਤੇ ਫ਼ੋਟੋਆਂ" }, text: { en: "School material is printed and passport-size photos are made.", pa: "ਸਕੂਲੀ ਸਮੱਗਰੀ ਦੇ ਪ੍ਰਿੰਟ ਅਤੇ ਪਾਸਪੋਰਟ ਸਾਈਜ਼ ਫ਼ੋਟੋਆਂ।" } },
     { icon: "job", title: { en: "Jobs register, ages 15 to 30", pa: "ਰੋਜ਼ਗਾਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨ, 15 ਤੋਂ 30 ਸਾਲ" }, text: { en: "Young people looking for work can register at the centre.", pa: "ਰੋਜ਼ਗਾਰ ਦੇ ਚਾਹਵਾਨ ਨੌਜਵਾਨ ਸੈਂਟਰ ਵਿੱਚ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਕਰਵਾ ਸਕਦੇ ਹਨ।" } },
-    { icon: "book", title: { en: "Library and NEET books", pa: "ਲਾਇਬ੍ਰੇਰੀ ਅਤੇ NEET ਕਿਤਾਬਾਂ" }, text: { en: "Books to borrow, including for the medical entrance exam.", pa: "ਪੜ੍ਹਨ ਲਈ ਕਿਤਾਬਾਂ, ਮੈਡੀਕਲ ਦਾਖ਼ਲਾ ਪ੍ਰੀਖਿਆ ਦੀਆਂ ਵੀ।" } },
+    { icon: "book", photo: "assets/photos/centre/library-2-640.webp", title: { en: "Library and NEET books", pa: "ਲਾਇਬ੍ਰੇਰੀ ਅਤੇ NEET ਕਿਤਾਬਾਂ" }, text: { en: "Books to borrow, including for the medical entrance exam.", pa: "ਪੜ੍ਹਨ ਲਈ ਕਿਤਾਬਾਂ, ਮੈਡੀਕਲ ਦਾਖ਼ਲਾ ਪ੍ਰੀਖਿਆ ਦੀਆਂ ਵੀ।" } },
     { icon: "medal", title: { en: "Competitions", pa: "ਮੁਕਾਬਲੇ" }, text: { en: "Competitions dedicated to the lives of historical figures.", pa: "ਇਤਿਹਾਸਿਕ ਸ਼ਖ਼ਸੀਅਤਾਂ ਦੇ ਜੀਵਨ ਨੂੰ ਸਮਰਪਿਤ ਮੁਕਾਬਲੇ।" } }
   ],
 
@@ -133,7 +172,14 @@ window.SITE = {
   // STORIES AND TESTIMONIALS — add one entry per person, only with their written consent.
   // { name: "First name S.", detail: { en: "Computer course, 2026", pa: "…" }, quote: { en: "Two sentences in their own words.", pa: "…" },
   //   photo: "assets/photos/x.jpg", youtube: "VIDEO_ID", video: "assets/videos/x.mp4", project: "courses" }
-  stories: [],
+  // The five students speak Punjabi; "track" holds the English subtitles.
+  stories: [
+    { video: "assets/media/videos/testimonial-2.mp4", photo: "assets/media/posters/testimonial-2.jpg", track: "assets/media/subtitles/testimonial-2.en.vtt", seconds: 20, project: "skills", name: { en: "Basic computer course", pa: "ਬੇਸਿਕ ਕੰਪਿਊਟਰ ਕੋਰਸ" } },
+    { video: "assets/media/videos/testimonial-5.mp4", photo: "assets/media/posters/testimonial-5.jpg", track: "assets/media/subtitles/testimonial-5.en.vtt", seconds: 16, project: "skills", name: { en: "Computer diploma", pa: "ਕੰਪਿਊਟਰ ਡਿਪਲੋਮਾ" } },
+    { video: "assets/media/videos/testimonial-4.mp4", photo: "assets/media/posters/testimonial-4.jpg", track: "assets/media/subtitles/testimonial-4.en.vtt", seconds: 17, project: "skills", name: { en: "Computer diploma", pa: "ਕੰਪਿਊਟਰ ਡਿਪਲੋਮਾ" } },
+    { video: "assets/media/videos/testimonial-3.mp4", photo: "assets/media/posters/testimonial-3.jpg", track: "assets/media/subtitles/testimonial-3.en.vtt", seconds: 17, project: "skills", name: { en: "Computer diploma", pa: "ਕੰਪਿਊਟਰ ਡਿਪਲੋਮਾ" } },
+    { video: "assets/media/videos/testimonial-1.mp4", photo: "assets/media/posters/testimonial-1.jpg", track: "assets/media/subtitles/testimonial-1.en.vtt", seconds: 19, project: "skills", name: { en: "Computer diploma", pa: "ਕੰਪਿਊਟਰ ਡਿਪਲੋਮਾ" } }
+  ],
 
   about: {
     story: {
@@ -215,7 +261,7 @@ window.SITE = {
       gatewayUrl: ""
     },
     {
-      id: "skills", status: "fundraising", icon: "sew", image: "assets/photos/ceremony-certificate.jpg",
+      id: "skills", status: "fundraising", icon: "sew", image: "assets/media/photos/tailoring-class-1.jpg",
       category: { en: "Skills", pa: "ਹੁਨਰ" },
       title: { en: "Twenty more seats in class", pa: "ਕਲਾਸ ਵਿੱਚ ਵੀਹ ਹੋਰ ਸੀਟਾਂ" },
       summary: { en: "Ten more sewing machines and ten more computers. The centre has nine of each today.", pa: "ਦਸ ਹੋਰ ਸਿਲਾਈ ਮਸ਼ੀਨਾਂ ਅਤੇ ਦਸ ਹੋਰ ਕੰਪਿਊਟਰ। ਅੱਜ ਸੈਂਟਰ ਕੋਲ ਨੌਂ-ਨੌਂ ਹਨ।" },
@@ -250,10 +296,9 @@ window.SITE = {
         pa: "ਕੋਰਸ ਪੂਰੇ ਕਰਨ ਵਾਲੇ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਸੈਂਟਰ ਦੇ ਹਾਲ ਵਿੱਚ ਹੋਏ ਸਮਾਗਮ ਵਿੱਚ ਸਰਟੀਫ਼ਿਕੇਟ ਦਿੱਤੇ ਗਏ।"
       },
       media: [
-        { type: "photo", src: "assets/photos/ceremony-certificate.jpg", alt: { en: "A student receives his certificate", pa: "ਇੱਕ ਵਿਦਿਆਰਥੀ ਸਰਟੀਫ਼ਿਕੇਟ ਲੈਂਦਾ ਹੋਇਆ" } },
-        { type: "photo", src: "assets/photos/ceremony-hall.jpg", alt: { en: "The ceremony in the centre's hall", pa: "ਸੈਂਟਰ ਦੇ ਹਾਲ ਵਿੱਚ ਸਮਾਗਮ" } },
-        { type: "photo", src: "assets/photos/ceremony-families.jpg", alt: { en: "Students and families at the ceremony", pa: "ਸਮਾਗਮ ਵਿੱਚ ਵਿਦਿਆਰਥੀ ਅਤੇ ਪਰਿਵਾਰ" } },
-        { type: "photo", src: "assets/photos/ceremony-audience.jpg", alt: { en: "Students waiting for their certificates", pa: "ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੀ ਉਡੀਕ ਕਰਦੇ ਵਿਦਿਆਰਥੀ" } }
+        { type: "photo", src: "assets/media/photos/certificate-group.jpg", alt: { en: "Students with their certificates outside the centre", pa: "ਸੈਂਟਰ ਦੇ ਬਾਹਰ ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਨਾਲ ਵਿਦਿਆਰਥੀ" } },
+        { type: "photo", src: "assets/media/photos/certificate-handover-1.jpg", alt: { en: "A student receives a certificate in the hall", pa: "ਹਾਲ ਵਿੱਚ ਸਰਟੀਫ਼ਿਕੇਟ ਲੈਂਦਾ ਵਿਦਿਆਰਥੀ" } },
+        { type: "photo", src: "assets/media/photos/certificate-handover-3.jpg", alt: { en: "The certificate ceremony in the hall", pa: "ਹਾਲ ਵਿੱਚ ਸਰਟੀਫ਼ਿਕੇਟ ਸਮਾਗਮ" } }
       ]
     },
     { date: "2026-11-24", project: "", title: { en: "A test on the life of Guru Nanak Dev Ji", pa: "ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਜੀਵਨ ਬਾਰੇ ਪ੍ਰੀਖਿਆ" }, text: { en: "Children marked the Gurpurab with a written test and prizes.", pa: "ਬੱਚਿਆਂ ਨੇ ਗੁਰਪੁਰਬ ਲਿਖਤੀ ਪ੍ਰੀਖਿਆ ਅਤੇ ਇਨਾਮਾਂ ਨਾਲ ਮਨਾਇਆ।" }, media: [] },
@@ -265,15 +310,32 @@ window.SITE = {
   // or { type: "video", src: "assets/videos/x.mp4", poster: "assets/photos/x.jpg", caption: {…} }
   // or { type: "youtube", id: "VIDEO_ID", caption: {…} }
   gallery: [
-    { type: "photo", src: "assets/photos/centre-building.jpg", caption: { en: "The centre, with students holding their certificates, 5 December 2026", pa: "ਸੈਂਟਰ, ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਨਾਲ ਵਿਦਿਆਰਥੀ, 5 ਦਸੰਬਰ 2026" } },
-    { type: "video", src: "assets/videos/ceremony-reel.mp4", poster: "assets/photos/ceremony-hall.jpg", caption: { en: "Moments from the certificate ceremony (14 seconds)", pa: "ਸਰਟੀਫ਼ਿਕੇਟ ਸਮਾਗਮ ਦੀਆਂ ਝਲਕਾਂ (14 ਸਕਿੰਟ)" } },
-    { type: "photo", src: "assets/photos/ceremony-certificate.jpg", caption: { en: "A student receives his certificate", pa: "ਇੱਕ ਵਿਦਿਆਰਥੀ ਸਰਟੀਫ਼ਿਕੇਟ ਲੈਂਦਾ ਹੋਇਆ" } },
-    { type: "photo", src: "assets/photos/ceremony-hall.jpg", caption: { en: "The ceremony in the centre's hall", pa: "ਸੈਂਟਰ ਦੇ ਹਾਲ ਵਿੱਚ ਸਮਾਗਮ" } },
-    { type: "photo", src: "assets/photos/ceremony-families.jpg", caption: { en: "Students and families at the ceremony", pa: "ਸਮਾਗਮ ਵਿੱਚ ਵਿਦਿਆਰਥੀ ਅਤੇ ਪਰਿਵਾਰ" } },
-    { type: "photo", src: "assets/photos/ceremony-audience.jpg", caption: { en: "Students waiting for their certificates", pa: "ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਦੀ ਉਡੀਕ ਕਰਦੇ ਵਿਦਿਆਰਥੀ" } },
-    { type: "photo", src: "assets/photos/ceremony-wide.jpg", caption: { en: "The hall during the ceremony", pa: "ਸਮਾਗਮ ਦੌਰਾਨ ਹਾਲ" } },
-    { type: "photo", src: "assets/photos/notice-board.jpg", caption: { en: "The notice board at the entrance lists the centre's services", pa: "ਦਰਵਾਜ਼ੇ 'ਤੇ ਲੱਗੇ ਬੋਰਡ ਉੱਤੇ ਸੈਂਟਰ ਦੀਆਂ ਸੇਵਾਵਾਂ ਦਰਜ ਹਨ" } },
-    { type: "photo", src: "assets/photos/memorial-plaque.jpg", caption: { en: "Memorial plaque to Sardar Sardul Singh Randhawa at the centre", pa: "ਸੈਂਟਰ ਵਿੱਚ ਸਰਦਾਰ ਸਰਦੂਲ ਸਿੰਘ ਰੰਧਾਵਾ ਦੀ ਯਾਦਗਾਰੀ ਤਖ਼ਤੀ" } }
+    { group: "cert", type: "photo", src: "assets/media/photos/certificate-group.jpg", thumb: "assets/media/photos/certificate-group-480.jpg", caption: { en: "Certificate day outside the centre", pa: "ਸੈਂਟਰ ਦੇ ਬਾਹਰ ਸਰਟੀਫ਼ਿਕੇਟ ਦਿਵਸ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/tailoring-class-2.jpg", thumb: "assets/media/photos/tailoring-class-2-480.jpg", caption: { en: "Sewing class at work", pa: "ਸਿਲਾਈ ਕਲਾਸ" } },
+    { group: "place", type: "photo", src: "assets/photos/centre/front.webp", thumb: "assets/photos/centre/front-640.webp", caption: { en: "The centre from the drive", pa: "ਰਾਹ ਵੱਲੋਂ ਸੈਂਟਰ" } },
+    { group: "video", type: "video", src: "assets/media/videos/childrens-assembly.mp4", poster: "assets/media/posters/childrens-assembly.jpg", track: "assets/media/subtitles/childrens-assembly.en.vtt", seconds: 45, caption: { en: "Children's assembly in the hall", pa: "ਹਾਲ ਵਿੱਚ ਬੱਚਿਆਂ ਦੀ ਸਭਾ" } },
+    { group: "cert", type: "photo", src: "assets/media/photos/tailoring-certificates.jpg", thumb: "assets/media/photos/tailoring-certificates-480.jpg", caption: { en: "Sewing students with their certificates", pa: "ਸਰਟੀਫ਼ਿਕੇਟਾਂ ਨਾਲ ਸਿਲਾਈ ਦੀਆਂ ਵਿਦਿਆਰਥਣਾਂ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/craft-1.jpg", thumb: "assets/media/photos/craft-1-480.jpg", caption: { en: "Making things from newspaper", pa: "ਅਖ਼ਬਾਰਾਂ ਤੋਂ ਦਸਤਕਾਰੀ" } },
+    { group: "place", type: "photo", src: "assets/photos/centre/library-2.webp", thumb: "assets/photos/centre/library-2-640.webp", caption: { en: "The library", pa: "ਲਾਇਬ੍ਰੇਰੀ" } },
+    { group: "cert", type: "photo", src: "assets/media/photos/computer-certificate.jpg", thumb: "assets/media/photos/computer-certificate-480.jpg", caption: { en: "A computer student receives a certificate", pa: "ਕੰਪਿਊਟਰ ਕੋਰਸ ਦਾ ਸਰਟੀਫ਼ਿਕੇਟ" } },
+    { group: "video", type: "video", src: "assets/media/videos/class.mp4", poster: "assets/media/posters/class.jpg", seconds: 16, caption: { en: "In class", pa: "ਕਲਾਸ ਵਿੱਚ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/study-materials-2.jpg", thumb: "assets/media/photos/study-materials-2-480.jpg", caption: { en: "Study material for a student", pa: "ਵਿਦਿਆਰਥਣ ਨੂੰ ਪੜ੍ਹਾਈ ਦੀ ਸਮੱਗਰੀ" } },
+    { group: "place", type: "photo", src: "assets/photos/centre/hall.webp", thumb: "assets/photos/centre/hall-640.webp", caption: { en: "The hall", pa: "ਹਾਲ" } },
+    { group: "cert", type: "photo", src: "assets/media/photos/certificate-handover-1.jpg", thumb: "assets/media/photos/certificate-handover-1-480.jpg", caption: { en: "A certificate, handed over in the hall", pa: "ਹਾਲ ਵਿੱਚ ਸਰਟੀਫ਼ਿਕੇਟ ਦਿੰਦੇ ਹੋਏ" } },
+    { group: "video", type: "video", src: "assets/media/videos/computer-lab-visit.mp4", poster: "assets/media/posters/computer-lab-visit.jpg", seconds: 32, caption: { en: "A visit to the computer room", pa: "ਕੰਪਿਊਟਰ ਰੂਮ ਦਾ ਦੌਰਾ" } },
+    { group: "place", type: "photo", src: "assets/photos/centre/csc.webp", thumb: "assets/photos/centre/csc-640.webp", caption: { en: "The service desk", pa: "ਸੇਵਾ ਡੈਸਕ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/tailoring-class-1.jpg", thumb: "assets/media/photos/tailoring-class-1-480.jpg", caption: { en: "Cutting and stitching", pa: "ਕਟਾਈ ਅਤੇ ਸਿਲਾਈ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/tea-at-centre.jpg", thumb: "assets/media/photos/tea-at-centre-480.jpg", caption: { en: "Tea at the centre", pa: "ਸੈਂਟਰ ਵਿੱਚ ਚਾਹ" } },
+    { group: "place", type: "photo", src: "assets/photos/centre/pavilion.webp", thumb: "assets/photos/centre/pavilion-640.webp", caption: { en: "The pavilion", pa: "ਛਤਰੀ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/study-materials-4.jpg", thumb: "assets/media/photos/study-materials-4-480.jpg", caption: { en: "Study material for a student", pa: "ਵਿਦਿਆਰਥਣ ਨੂੰ ਪੜ੍ਹਾਈ ਦੀ ਸਮੱਗਰੀ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/team-visit-1.jpg", thumb: "assets/media/photos/team-visit-1-480.jpg", caption: { en: "Visitors in the hall", pa: "ਹਾਲ ਵਿੱਚ ਆਏ ਮਹਿਮਾਨ" } },
+    { group: "place", type: "photo", src: "assets/photos/centre/drive.webp", thumb: "assets/photos/centre/drive-640.webp", caption: { en: "The drive to the gate", pa: "ਗੇਟ ਵੱਲ ਜਾਂਦਾ ਰਾਹ" } },
+    { group: "video", type: "video", src: "assets/media/videos/talk-outside.mp4", poster: "assets/media/posters/talk-outside.jpg", silent: true, seconds: 15, caption: { en: "Students talking outside the entrance", pa: "ਦਰਵਾਜ਼ੇ ਦੇ ਬਾਹਰ ਗੱਲਬਾਤ ਕਰਦੇ ਵਿਦਿਆਰਥੀ" } },
+    { group: "video", type: "video", src: "assets/media/videos/meeting-at-centre.mp4", poster: "assets/media/posters/meeting-at-centre.jpg", silent: true, seconds: 202, caption: { en: "A meeting in the hall", pa: "ਹਾਲ ਵਿੱਚ ਮੀਟਿੰਗ" } },
+    { group: "class", type: "photo", src: "assets/media/photos/school-welcome.jpg", thumb: "assets/media/photos/school-welcome-480.jpg", caption: { en: "At a local school", pa: "ਇਲਾਕੇ ਦੇ ਇੱਕ ਸਕੂਲ ਵਿੱਚ" } },
+    { group: "place", type: "photo", src: "assets/photos/centre/lawn.webp", thumb: "assets/photos/centre/lawn-640.webp", caption: { en: "The lawn", pa: "ਲਾਅਨ" } },
+    { group: "video", type: "video", src: "assets/media/videos/hall-meeting.mp4", poster: "assets/media/posters/hall-meeting.jpg", silent: true, seconds: 148, caption: { en: "Talking to students", pa: "ਵਿਦਿਆਰਥੀਆਂ ਨਾਲ ਗੱਲਬਾਤ" } },
+    { group: "place", type: "photo", src: "assets/photos/memorial-plaque.jpg", caption: { en: "Memorial plaque to Sardar Sardul Singh Randhawa at the centre", pa: "ਸੈਂਟਰ ਵਿੱਚ ਸਰਦਾਰ ਸਰਦੂਲ ਸਿੰਘ ਰੰਧਾਵਾ ਦੀ ਯਾਦਗਾਰੀ ਤਖ਼ਤੀ" } }
   ],
 
   // Public documents: audited accounts, certificates, meeting minutes. url "" shows "to be published".
