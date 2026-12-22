@@ -1,0 +1,352 @@
+{
+ "cleared": "2026-12-22",
+ "notes": [
+  "All photos and videos cleared for public use by JJ on 22 December 2026. Student names are fine.",
+  "Never add donor, pensioner or staff names. The five silent videos had their sound removed because their speeches name donors, staff or a recipient: do not restore it.",
+  "Photos: 1200 px on the long side, with a 480 px thumbnail (-480.jpg). Videos: H.264 MP4, max 854 px, fast start. Location and camera data removed from every file."
+ ],
+ "testimonials": [
+  {
+   "id": "testimonial-1",
+   "title": "Computer diploma student",
+   "section": "testimonials",
+   "video": "assets/media/videos/testimonial-1.mp4",
+   "poster": "assets/media/posters/testimonial-1.jpg",
+   "seconds": 19,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "testimonial-2",
+   "title": "Basic computer course student",
+   "section": "testimonials",
+   "video": "assets/media/videos/testimonial-2.mp4",
+   "poster": "assets/media/posters/testimonial-2.jpg",
+   "seconds": 20,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "testimonial-3",
+   "title": "Computer diploma student",
+   "section": "testimonials",
+   "video": "assets/media/videos/testimonial-3.mp4",
+   "poster": "assets/media/posters/testimonial-3.jpg",
+   "seconds": 17,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "testimonial-4",
+   "title": "Computer diploma student",
+   "section": "testimonials",
+   "video": "assets/media/videos/testimonial-4.mp4",
+   "poster": "assets/media/posters/testimonial-4.jpg",
+   "seconds": 17,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "testimonial-5",
+   "title": "Computer diploma student",
+   "section": "testimonials",
+   "video": "assets/media/videos/testimonial-5.mp4",
+   "poster": "assets/media/posters/testimonial-5.jpg",
+   "seconds": 16,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  }
+ ],
+ "photos": [
+  {
+   "id": "tailoring-class-1",
+   "title": "Tailoring class",
+   "src": "assets/media/photos/tailoring-class-1.jpg",
+   "thumb": "assets/media/photos/tailoring-class-1-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "tailoring-class-2",
+   "title": "Tailoring class at work",
+   "src": "assets/media/photos/tailoring-class-2.jpg",
+   "thumb": "assets/media/photos/tailoring-class-2-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "tailoring-certificates",
+   "title": "Tailoring course certificates",
+   "src": "assets/media/photos/tailoring-certificates.jpg",
+   "thumb": "assets/media/photos/tailoring-certificates-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "certificate-group",
+   "title": "Certificate day outside the centre",
+   "src": "assets/media/photos/certificate-group.jpg",
+   "thumb": "assets/media/photos/certificate-group-480.jpg",
+   "width": 1200,
+   "height": 1122
+  },
+  {
+   "id": "certificate-handover-1",
+   "title": "Computer certificate handover",
+   "src": "assets/media/photos/certificate-handover-1.jpg",
+   "thumb": "assets/media/photos/certificate-handover-1-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "certificate-handover-2",
+   "title": "Computer certificate handover",
+   "src": "assets/media/photos/certificate-handover-2.jpg",
+   "thumb": "assets/media/photos/certificate-handover-2-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "certificate-handover-3",
+   "title": "Computer certificate handover",
+   "src": "assets/media/photos/certificate-handover-3.jpg",
+   "thumb": "assets/media/photos/certificate-handover-3-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "computer-certificate",
+   "title": "Computer course certificate",
+   "src": "assets/media/photos/computer-certificate.jpg",
+   "thumb": "assets/media/photos/computer-certificate-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "student-portrait-1",
+   "title": "Student portrait",
+   "src": "assets/media/photos/student-portrait-1.jpg",
+   "thumb": "assets/media/photos/student-portrait-1-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "student-portrait-2",
+   "title": "Student portrait",
+   "src": "assets/media/photos/student-portrait-2.jpg",
+   "thumb": "assets/media/photos/student-portrait-2-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "grant-form-1",
+   "title": "Punjab Di Rooh Sewa Grant applicant",
+   "src": "assets/media/photos/grant-form-1.jpg",
+   "thumb": "assets/media/photos/grant-form-1-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "grant-form-2",
+   "title": "Punjab Di Rooh Sewa Grant applicant",
+   "src": "assets/media/photos/grant-form-2.jpg",
+   "thumb": "assets/media/photos/grant-form-2-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "study-materials-1",
+   "title": "Study materials handed out",
+   "src": "assets/media/photos/study-materials-1.jpg",
+   "thumb": "assets/media/photos/study-materials-1-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "study-materials-2",
+   "title": "Study materials handed out",
+   "src": "assets/media/photos/study-materials-2.jpg",
+   "thumb": "assets/media/photos/study-materials-2-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "study-materials-3",
+   "title": "Study materials handed out",
+   "src": "assets/media/photos/study-materials-3.jpg",
+   "thumb": "assets/media/photos/study-materials-3-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "study-materials-4",
+   "title": "Study materials handed out",
+   "src": "assets/media/photos/study-materials-4.jpg",
+   "thumb": "assets/media/photos/study-materials-4-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "craft-1",
+   "title": "Newspaper craft session",
+   "src": "assets/media/photos/craft-1.jpg",
+   "thumb": "assets/media/photos/craft-1-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "craft-2",
+   "title": "Newspaper craft session",
+   "src": "assets/media/photos/craft-2.jpg",
+   "thumb": "assets/media/photos/craft-2-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "cooktop-gift",
+   "title": "Induction cooktop for an elderly couple",
+   "src": "assets/media/photos/cooktop-gift.jpg",
+   "thumb": "assets/media/photos/cooktop-gift-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "tea-at-centre",
+   "title": "Tea at the centre",
+   "src": "assets/media/photos/tea-at-centre.jpg",
+   "thumb": "assets/media/photos/tea-at-centre-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "team-visit-1",
+   "title": "Team visit at the centre",
+   "src": "assets/media/photos/team-visit-1.jpg",
+   "thumb": "assets/media/photos/team-visit-1-480.jpg",
+   "width": 1200,
+   "height": 676
+  },
+  {
+   "id": "team-visit-2",
+   "title": "Team visit, outside",
+   "src": "assets/media/photos/team-visit-2.jpg",
+   "thumb": "assets/media/photos/team-visit-2-480.jpg",
+   "width": 676,
+   "height": 1200
+  },
+  {
+   "id": "school-welcome",
+   "title": "Mera Pind 360 welcome at a school",
+   "src": "assets/media/photos/school-welcome.jpg",
+   "thumb": "assets/media/photos/school-welcome-480.jpg",
+   "width": 676,
+   "height": 1200
+  }
+ ],
+ "videos": [
+  {
+   "id": "award",
+   "title": "Best achievement award",
+   "section": "videos",
+   "video": "assets/media/videos/award.mp4",
+   "poster": "assets/media/posters/award.jpg",
+   "seconds": 60,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "computer-lab-visit",
+   "title": "Computer lab visit",
+   "section": "videos",
+   "video": "assets/media/videos/computer-lab-visit.mp4",
+   "poster": "assets/media/posters/computer-lab-visit.jpg",
+   "seconds": 32,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "childrens-assembly",
+   "title": "Children’s assembly",
+   "section": "videos",
+   "video": "assets/media/videos/childrens-assembly.mp4",
+   "poster": "assets/media/posters/childrens-assembly.jpg",
+   "seconds": 45,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "class",
+   "title": "Class at the centre",
+   "section": "videos",
+   "video": "assets/media/videos/class.mp4",
+   "poster": "assets/media/posters/class.jpg",
+   "seconds": 16,
+   "sound": true,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "talk-in-hall-1",
+   "title": "Certificate day talk",
+   "section": "videos",
+   "video": "assets/media/videos/talk-in-hall-1.mp4",
+   "poster": "assets/media/posters/talk-in-hall-1.jpg",
+   "seconds": 91,
+   "sound": false,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "talk-in-hall-2",
+   "title": "Certificate day talk, part 2",
+   "section": "videos",
+   "video": "assets/media/videos/talk-in-hall-2.mp4",
+   "poster": "assets/media/posters/talk-in-hall-2.jpg",
+   "seconds": 194,
+   "sound": false,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "hall-meeting",
+   "title": "Hall meeting on the courses",
+   "section": "videos",
+   "video": "assets/media/videos/hall-meeting.mp4",
+   "poster": "assets/media/posters/hall-meeting.jpg",
+   "seconds": 148,
+   "sound": false,
+   "width": 478,
+   "height": 850
+  },
+  {
+   "id": "meeting-at-centre",
+   "title": "Meeting at the centre",
+   "section": "videos",
+   "video": "assets/media/videos/meeting-at-centre.mp4",
+   "poster": "assets/media/posters/meeting-at-centre.jpg",
+   "seconds": 202,
+   "sound": false,
+   "width": 854,
+   "height": 480
+  },
+  {
+   "id": "cooktop-handover",
+   "title": "Induction cooktop handover",
+   "section": "videos",
+   "video": "assets/media/videos/cooktop-handover.mp4",
+   "poster": "assets/media/posters/cooktop-handover.jpg",
+   "seconds": 156,
+   "sound": false,
+   "width": 848,
+   "height": 478
+  }
+ ]
+}
