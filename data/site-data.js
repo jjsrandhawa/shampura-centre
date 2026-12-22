@@ -173,6 +173,12 @@ window.SITE = {
   // { name: "First name S.", detail: { en: "Computer course, 2026", pa: "…" }, quote: { en: "Two sentences in their own words.", pa: "…" },
   //   photo: "assets/photos/x.jpg", youtube: "VIDEO_ID", video: "assets/videos/x.mp4", project: "courses" }
   // The five students speak Punjabi; "track" holds the English subtitles.
+  // The talk shown large on the front page. When a copy with sound and a subtitle file exist, add track: "…" and remove silent.
+  talk: { video: "assets/media/videos/hall-meeting.mp4", photo: "assets/media/posters/hall-speaker.jpg", silent: true, seconds: 148,
+    title: { en: "A talk with the students", pa: "ਵਿਦਿਆਰਥੀਆਂ ਨਾਲ ਗੱਲਬਾਤ" },
+    text: { en: "Students sit together in the hall and listen.", pa: "ਵਿਦਿਆਰਥੀ ਹਾਲ ਵਿੱਚ ਇਕੱਠੇ ਬੈਠ ਕੇ ਗੱਲ ਸੁਣਦੇ ਹਨ।" },
+    alt: { en: "A man in a dark turban and waistcoat stands and speaks to students in the hall", pa: "ਹਾਲ ਵਿੱਚ ਵਿਦਿਆਰਥੀਆਂ ਨਾਲ ਗੱਲ ਕਰਦੇ ਹੋਏ" } },
+
   stories: [
     { video: "assets/media/videos/testimonial-2.mp4", photo: "assets/media/posters/testimonial-2.jpg", track: "assets/media/subtitles/testimonial-2.en.vtt", seconds: 20, project: "skills", name: { en: "Basic computer course", pa: "ਬੇਸਿਕ ਕੰਪਿਊਟਰ ਕੋਰਸ" } },
     { video: "assets/media/videos/testimonial-5.mp4", photo: "assets/media/posters/testimonial-5.jpg", track: "assets/media/subtitles/testimonial-5.en.vtt", seconds: 16, project: "skills", name: { en: "Computer diploma", pa: "ਕੰਪਿਊਟਰ ਡਿਪਲੋਮਾ" } },

@@ -272,6 +272,10 @@ function home() {
   tourText(); visit();
   const sh = storiesHtml();
   $('#homeStories').innerHTML = sh; $('#storiesBand').hidden = !sh;
+  const tk = D.talk;
+  $('#talkBand').hidden = !tk;
+  $('#homeTalk').innerHTML = tk ? `<button type="button" class="talk-shot" data-talk aria-label="${esc(t('play'))}: ${esc(L(tk.title))}"><img src="${esc(safe(tk.photo))}" alt="${esc(L(tk.alt))}" loading="lazy"><span class="go">${PLAY}</span></button>
+    <div><h2>${esc(L(tk.title))}</h2><p>${esc(L(tk.text))}</p><button type="button" class="btn light" data-talk>${esc(t('watchVideo'))}</button><p class="small">${esc(t('secs', { n: tk.seconds }))} · ${esc(t(tk.track ? 'subsNote' : 'silentNote'))}</p></div>` : '';
   const mem = D.about.memorial;
   $('#homeMemorial').innerHTML = mem ? `<p class="huge-q">${esc(t('memLead'))}</p><p>${esc(t('memText'))}</p><a class="btn light" href="#about">${esc(t('memMore'))}</a>` : '';
   appealInit();
@@ -715,11 +719,20 @@ function openViewer(list, i) {
   $('#viewer').showModal(); showItem(); $('#vClose').focus();
 }
 function showItem() {
-  const g = V.list[V.i], cap = L(g.caption);
+  const g = V.list[V.i], cap = L(g.caption), sub = $('#vSub');
+  sub.textContent = ''; sub.hidden = !g.track;
   if (g.type === 'video') {
     $('#vMedia').innerHTML = `<video src="${esc(safe(g.src))}" poster="${esc(safe(g.poster))}" controls autoplay playsinline${g.silent ? ' muted' : ''}>${g.track ? `<track kind="subtitles" srclang="en" label="English" src="${esc(safe(g.track))}" default>` : ''}</video>`;
-    const v = $('#vMedia video'), on = () => { if (v.textTracks[0]) v.textTracks[0].mode = 'showing'; };
-    on(); v.addEventListener('loadedmetadata', on, { once: true }); v.play().catch(() => { /* the visitor presses play */ });
+    const v = $('#vMedia video'), tr = v.textTracks[0];
+    // Subtitles get their own line under the picture, clear of the player's buttons. Full screen shows only the video, so there the player draws them.
+    if (tr) {
+      const line = () => { sub.textContent = [...(tr.activeCues || [])].map(c => c.text.replace(/\n/g, ' ')).join(' '); };
+      const mode = full => { tr.mode = full ? 'showing' : 'hidden'; };
+      mode(false); tr.addEventListener('cuechange', line);
+      v.addEventListener('loadedmetadata', () => mode(false), { once: true });
+      v.addEventListener('fullscreenchange', () => mode(document.fullscreenElement === v));
+      v.addEventListener('webkitbeginfullscreen', () => mode(true)); v.addEventListener('webkitendfullscreen', () => mode(false));
+    } v.play().catch(() => { /* the visitor presses play */ });
   } else $('#vMedia').innerHTML = `<img src="${esc(safe(g.src))}" alt="${esc(cap)}">`;
   $('#vCap').innerHTML = `${esc(cap)}${g.silent || g.track ? ` <small>· ${esc(t(g.silent ? 'silentNote' : 'subsNote'))}</small>` : ''}`;
 }
@@ -905,6 +918,7 @@ document.addEventListener('click', e => {
   const w = e.target.closest('[data-who]'); if (w) { G.who = w.dataset.who; G.decl = false; sess.set('who', G.who); }
   const a = e.target.closest('#gAmounts [data-a]'); if (a) { G.amount = +a.dataset.a; donateAmounts(); donatePay(); $(`#gAmounts [data-a="${G.amount}"]`)?.focus(); return; }
   const mth = e.target.closest('.methods [data-m]'); if (mth) { G.method = mth.dataset.m; donatePay(); $(`.methods [data-m="${G.method}"]`)?.focus(); return; }
+  if (e.target.closest('[data-talk]')) { const k = D.talk; openViewer([{ type: 'video', src: k.video, poster: 'assets/media/posters/hall-meeting.jpg', track: k.track, silent: k.silent, caption: k.title }], 0); return; }
   const st = e.target.closest('[data-story]'); if (st) { openViewer(storyItems(), +st.dataset.story); return; }
   const wl = e.target.closest('[data-wall]'); if (wl) { wall = wl.dataset.wall; gallery(); $(`#gChips [data-wall="${wall}"]`)?.focus(); return; }
   const pc = e.target.closest('[data-pic]'); if (pc) { const shown = $$('#picWall [data-pic]').map(b => D.gallery[+b.dataset.pic]); openViewer(shown, shown.indexOf(D.gallery[+pc.dataset.pic])); return; }
