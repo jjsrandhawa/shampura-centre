@@ -1054,11 +1054,4 @@ route();
 tourInit();
 setInterval(visit, 6e5);
 loadSheets();
-
-// Optional visitor counts without cookies: put your GoatCounter code in settings.goatcounter
-if (D.settings.goatcounter && /^https/.test(location.protocol)) {
-  const g = document.createElement('script');
-  g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = `https://${D.settings.goatcounter}.goatcounter.com/count`;
-  document.head.append(g);
-}
 }
