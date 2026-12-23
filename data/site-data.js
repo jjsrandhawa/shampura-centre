@@ -20,7 +20,7 @@ window.SITE = {
     // false hides every photo and clip in which people can be recognised (file names starting ceremony-, notice-board, centre-building)
     // and uses the exterior view instead. Turn on only when signed consent is held for everyone in them.
     peoplePhotos: true,             // cleared for public use by JJ, 22 December 2026
-    goatcounter: "",               // free, cookie-less visitor counts: your code at goatcounter.com
+    goatcounter: "shampura",       // free, cookie-less visitor counts, shown at https://shampura.goatcounter.com ("" turns them off)
     sheets: { donations: "", expenses: "", allocations: "" },
     ledgerNote: {
       en: "This ledger covers the centre's running costs since July 2026. Equipment and home rebuilding were paid for separately by the family and individual supporters; those records are being reconciled and will be added. Figures are not yet audited.",
